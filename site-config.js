@@ -26,15 +26,15 @@ window.SITE_CONFIG = {
   // action と entries を入れるまでは、アンケートを出さずにそのままダウンロードします。
   leadForm: {
     // 例："https://docs.google.com/forms/d/e/1FAIpQL.../formResponse"
-    action: "",
+    action: "https://docs.google.com/forms/d/e/1FAIpQLSdqhNDXpPYA8Ezj4YnDX5SnghAA312nlOb-6x7qXd19YnhPZA/formResponse",
     // Google フォームの各質問の番号（例："entry.123456789"）
     entries: {
-      product:  "",   // 製品名（自動で入ります）
-      industry: "",   // 業種
-      purpose:  "",   // 目的
-      company:  "",   // 会社名
-      name:     "",   // お名前
-      email:    ""    // メールアドレス
+      product:  "entry.1662344731",   // 製品名（自動で入ります）
+      industry: "entry.1022805149",   // 業種
+      purpose:  "entry.1770697299",   // 目的
+      company:  "entry.1830529213",   // 会社名
+      name:     "entry.1104357173",   // お名前
+      email:    "entry.1785415868"    // メールアドレス
     },
     industries: ["製造業", "物流・倉庫", "運送", "小売・EC", "介護・福祉", "ビル管理・設備", "サービス業", "その他"],
     purposes: ["業務で使えるか試したい", "ご依頼・ご購入を検討中", "参考・勉強のため", "その他"]
