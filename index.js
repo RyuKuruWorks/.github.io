@@ -2,6 +2,15 @@
   "use strict";
 
   var cfg = window.SITE_CONFIG || { products: [], categories: [] };
+  /* ---------- アクセス解析（Cloudflare Web Analytics・Cookieなし） ---------- */
+  if (cfg.cfAnalyticsToken) {
+    var beacon = document.createElement("script");
+    beacon.defer = true;
+    beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    beacon.setAttribute("data-cf-beacon", JSON.stringify({ token: cfg.cfAnalyticsToken }));
+    document.head.appendChild(beacon);
+  }
+
   var catNames = {};
   (cfg.categories || []).forEach(function (c) { catNames[c.id] = c.name; });
 

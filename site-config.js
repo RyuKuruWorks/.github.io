@@ -18,6 +18,10 @@ window.SITE_CONFIG = {
 
   hours: "週10時間ほど（平日夜・土日）",
 
+  // Cloudflare Web Analytics のトークン（Cloudflare の画面に表示される
+  // data-cf-beacon='{"token": "ここの英数字"}' の部分）。空のままだと計測しません。
+  cfAnalyticsToken: "ae1cb3493707416baab3993deef517a6",
+
   categories: [
     { id: "tools",  name: "業務ツール" },
     { id: "logi",   name: "物流" },
