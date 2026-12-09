@@ -61,7 +61,7 @@ window.SITE_CONFIG = {
       points: ["列名や文字コードの違いを自動で吸収", "読めなかった行は理由をレポートに記録"],
       packages: ["Excel・CSV集計の自動化"],
       tag: "excel-report",
-      file: "",          // Releases に置いたら "ExcelReport.zip" にする
+      file: "SalesReport.zip",
       image: ""          // 例：images/excel-report.png
     },
     {
@@ -148,6 +148,18 @@ window.SITE_CONFIG = {
       packages: ["設備点検台帳", "車両台帳・点検管理"],
       tag: "inspection-ledger",
       file: "",          // Releases に置いたら "InspectionLedger.zip" にする
+      image: ""
+    },
+    {
+      id: "barcode-check",
+      name: "バーコード照合検品",
+      categories: ["logi"],
+      tech: ["Python", "FastAPI"],
+      summary: "入荷予定・出荷指示のCSVを取り込み、商品のバーコードを読むだけで「予定どおり・多い・予定にない」をその場で色と音で知らせます。差異と検品の記録はExcelにまとめられます。",
+      points: ["キーボード入力型のハンディスキャナをそのまま使える", "ケースのバーコードは入数の分だけ数える", "検品の端末はブラウザ（アプリのインストール不要）"],
+      packages: ["バーコード照合検品"],
+      tag: "barcode-check",
+      file: "",          // Releases に置いたら exe 名.zip にする（バッチが最後に表示する値）
       image: ""
     }
   ]
