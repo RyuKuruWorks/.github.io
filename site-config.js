@@ -1,15 +1,18 @@
 /*
  * サイトの設定ファイル
  * ----------------------------------------------------------------
- * ・体験版の exe を配布用リポジトリ（ryukuruworks-apps）の Releases に置いたら、
- *   その製品の file にファイル名を入れてください。空のままだと「準備中」と表示されます。
- * ・file の名前は、GitHub Actions で作る exe の名前と必ず同じにします。
+ * ・体験版の zip（exe・README.md・README.pdf 入り）を配布用リポジトリ（ryukuruworks-apps）の
+ *   Releases に置いたら、その製品の file に zip のファイル名を入れてください。
+ *   空のままだと「準備中」と表示されます。
+ * ・tag と file は、GitHub Actions のワークフローの PRODUCT_TAG・ZIP_NAME と必ず同じにします。
  * ・スクリーンショットは images/ に置き、image にパスを入れます。
  *   画像がないときは、製品名の入った仮の枠が表示されます。
  */
 window.SITE_CONFIG = {
-  // 配布用リポジトリの「最新版」を指すURL（末尾の / まで）
-  downloadBase: "https://github.com/RyuKuruWorks/ryukuruworks-apps/releases/latest/download/",
+  // 配布用リポジトリのダウンロード先（末尾の / まで）。
+  // 製品ごとに固定のタグ（tag）でリリースを作り、
+  // downloadBase + tag + "/" + file のURLでダウンロードします。
+  downloadBase: "https://github.com/RyuKuruWorks/ryukuruworks-apps/releases/download/",
   releasesPage: "https://github.com/RyuKuruWorks/ryukuruworks-apps/releases",
 
   // ランサーズのプロフィールのURL（例："https://www.lancers.jp/profile/xxxxx"）
@@ -57,7 +60,8 @@ window.SITE_CONFIG = {
       summary: "店舗ごとに形式がバラバラな売上のCSV・Excelをフォルダごと読み込み、月別・店舗別・商品別の集計とグラフ入りのExcelレポートを1クリックで作ります。",
       points: ["列名や文字コードの違いを自動で吸収", "読めなかった行は理由をレポートに記録"],
       packages: ["Excel・CSV集計の自動化"],
-      file: "",          // 例：ExcelReport.exe
+      tag: "excel-report",
+      file: "",          // Releases に置いたら "ExcelReport.zip" にする
       image: ""          // 例：images/excel-report.png
     },
     {
@@ -68,7 +72,8 @@ window.SITE_CONFIG = {
       summary: "Excelの在庫表を置き換えるWindowsアプリです。入庫・出庫・棚卸しの記録、発注点の確認、CSV出力に加え、注文CSVから保管場所の順に並べたピッキングリストを作れます。",
       points: ["在庫の増減はすべて履歴に残る", "在庫を超える出庫を防止"],
       packages: ["在庫・備品管理アプリ", "ロケーション在庫・ピッキング"],
-      file: "",          // 例：Inventory.exe
+      tag: "inventory",
+      file: "",          // Releases に置いたら "Inventory.zip" にする
       image: ""
     },
     {
@@ -79,7 +84,8 @@ window.SITE_CONFIG = {
       summary: "小規模な教室やサロン向けの予約システムです。営業時間・定休日・既存の予約から空き枠だけを表示し、予約番号での確認・キャンセルと管理画面での一覧ができます。",
       points: ["二重予約を防止", "お客様向け画面と管理画面"],
       packages: ["予約受付Webシステム"],
-      file: "",          // 例：Booking.exe
+      tag: "booking",
+      file: "",          // Releases に置いたら "Booking.zip" にする
       image: ""
     },
     {
@@ -90,7 +96,8 @@ window.SITE_CONFIG = {
       summary: "複数のECモールや取引先から届く注文CSVをまとめて読み込み、送り状発行システムに取り込むCSVとピッキング集計を一度に作ります。",
       points: ["郵便番号・電話番号の表記ゆれを修正", "問題のある注文は「要確認」一覧へ", "同じお届け先の注文を同梱候補としてお知らせ"],
       packages: ["注文CSV→送り状CSV変換"],
-      file: "",          // 例：ShippingCsv.exe
+      tag: "shipping-csv",
+      file: "",          // Releases に置いたら "ShippingCsv.zip" にする
       image: ""
     },
     {
@@ -101,7 +108,8 @@ window.SITE_CONFIG = {
       summary: "運送会社がスマホから到着時刻を予約し、空いているバースを自動で割り当てます。受付ボードで到着・作業開始・完了を記録し、荷待ち時間・荷役時間の報告用CSVを出力します。",
       points: ["予約時刻より早く着いた分は荷待ちに数えない", "月別平均・1台ごとの明細・荷主別・運送会社別のCSV", "時刻の修正や除外は理由つきで記録"],
       packages: ["バース予約・受付ボード", "荷待ち時間の記録・報告（物流効率化法 対応）"],
-      file: "",          // 例：BerthBooking.exe
+      tag: "berth-booking",
+      file: "",          // Releases に置いたら "BerthBooking.zip" にする
       image: ""
     },
     {
@@ -113,7 +121,8 @@ window.SITE_CONFIG = {
       points: ["電力会社・料金メニューごとの係数を使い分け", "使った係数と出典を1行ずつ明細に残す", "知らない燃料や単位の誤りは「確認事項」に一覧"],
       packages: ["CO2排出量（Scope1・2）計算"],
       note: "画面の数値はサンプルです。",
-      file: "",          // 例：Co2Calculator.exe
+      tag: "co2",
+      file: "",          // Releases に置いたら "Co2Calculator.zip" にする
       image: ""
     },
     {
@@ -125,7 +134,8 @@ window.SITE_CONFIG = {
       points: ["利用者・職員はIDで扱う", "インターネットに接続しない作り", "除外するときは理由が必須"],
       packages: ["生産性向上推進体制加算 効果データ集計"],
       note: "画面の数値はサンプルです。加算の届出・報告の代行や、算定できるかどうかの判断は行いません。",
-      file: "",          // 例：CareReport.exe
+      tag: "care-report",
+      file: "",          // Releases に置いたら "CareReport.zip" にする
       image: ""
     },
     {
@@ -136,7 +146,8 @@ window.SITE_CONFIG = {
       summary: "設備や車両に貼ったQRコードを読み、スマホのブラウザで良否・数値・写真を入力するだけ。事務所のPCで点検の期限・不具合・お客様ごとの写真入り報告書（Excel）を管理できます。",
       points: ["スマホのアプリのインストールは不要", "「否」や基準外の数値は不具合として自動登録", "職員ごとのログインと権限"],
       packages: ["設備点検台帳", "車両台帳・点検管理"],
-      file: "",          // 例：InspectionLedger.exe
+      tag: "inspection-ledger",
+      file: "",          // Releases に置いたら "InspectionLedger.zip" にする
       image: ""
     }
   ]

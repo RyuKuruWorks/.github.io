@@ -147,11 +147,11 @@
     var note = p.note ? el("p", { className: "card-note", text: p.note }) : null;
 
     var action;
-    if (p.file) {
+    if (p.file && p.tag) {
       action = el("a", {
         className: "btn btn-primary btn-block",
-        href: cfg.downloadBase + encodeURIComponent(p.file),
-        text: "体験版をダウンロード"
+        href: cfg.downloadBase + encodeURIComponent(p.tag) + "/" + encodeURIComponent(p.file),
+        text: "体験版をダウンロード（zip）"
       });
       action.addEventListener("click", function (e) {
         if (!leadEnabled()) return;           // アンケート未設定なら、そのままダウンロード
