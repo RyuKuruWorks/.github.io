@@ -27,6 +27,86 @@
     return node;
   }
 
+  /* ---------- ダウンロード前のアンケート（任意） ---------- */
+  var lead = cfg.leadForm || {};
+  var leadEntries = lead.entries || {};
+  var leadDialog = document.getElementById("lead-dialog");
+  var leadForm = document.getElementById("lead-form");
+  var leadTarget = { product: "", url: "" };
+
+  function leadEnabled() {
+    return !!(lead.action && leadDialog && typeof leadDialog.showModal === "function");
+  }
+
+  function fillOptions(select, list) {
+    select.appendChild(el("option", { value: "", text: "選択してください" }));
+    (list || []).forEach(function (t) { select.appendChild(el("option", { value: t, text: t })); });
+  }
+  if (leadForm) {
+    fillOptions(leadForm.elements.industry, lead.industries);
+    fillOptions(leadForm.elements.purpose, lead.purposes);
+  }
+
+  function openLead(p, url) {
+    leadTarget.product = p.name;
+    leadTarget.url = url;
+    document.getElementById("lead-product").textContent = p.name;
+    document.getElementById("lead-error").hidden = true;
+    leadDialog.showModal();
+  }
+
+  function startDownload() {
+    leadDialog.close();
+    window.location.href = leadTarget.url;
+  }
+
+  function sendLead() {
+    var data = new FormData();
+    var any = false;
+    if (leadEntries.product) data.append(leadEntries.product, leadTarget.product);
+    ["industry", "purpose", "company", "name", "email"].forEach(function (k) {
+      var v = (leadForm.elements[k].value || "").trim();
+      if (v && leadEntries[k]) { data.append(leadEntries[k], v); any = true; }
+    });
+    if (!any) return Promise.resolve();
+    // Google フォームは別のサイトなので、結果は読めない（no-cors）。待ちすぎないよう 2 秒で打ち切る。
+    var post = fetch(lead.action, { method: "POST", mode: "no-cors", body: data }).catch(function () {});
+    var timeout = new Promise(function (r) { setTimeout(r, 2000); });
+    return Promise.race([post, timeout]);
+  }
+
+  if (leadForm) {
+    leadForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var personal = ["company", "name", "email"].some(function (k) {
+        return (leadForm.elements[k].value || "").trim() !== "";
+      });
+      var err = document.getElementById("lead-error");
+      if (personal && !leadForm.elements.agree.checked) {
+        err.textContent = "会社名・お名前・メールアドレスを入力した場合は、プライバシーポリシーへの同意が必要です。";
+        err.hidden = false;
+        return;
+      }
+      var email = (leadForm.elements.email.value || "").trim();
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        err.textContent = "メールアドレスの形を確認してください。";
+        err.hidden = false;
+        return;
+      }
+      var btn = document.getElementById("lead-submit");
+      btn.disabled = true;
+      btn.textContent = "送信中…";
+      sendLead().then(function () {
+        btn.disabled = false;
+        btn.textContent = "送信してダウンロード";
+        leadForm.reset();
+        startDownload();
+      });
+    });
+    document.getElementById("lead-skip").addEventListener("click", startDownload);
+    document.getElementById("lead-close").addEventListener("click", function () { leadDialog.close(); });
+  }
+
   /* ---------- 制作物のカード ---------- */
   var cardsEl = document.getElementById("cards");
 
@@ -72,6 +152,11 @@
         className: "btn btn-primary btn-block",
         href: cfg.downloadBase + encodeURIComponent(p.file),
         text: "体験版をダウンロード"
+      });
+      action.addEventListener("click", function (e) {
+        if (!leadEnabled()) return;           // アンケート未設定なら、そのままダウンロード
+        e.preventDefault();
+        openLead(p, action.href);
       });
     } else {
       action = el("span", { className: "btn btn-disabled btn-block", "aria-disabled": "true", text: "体験版 準備中" });

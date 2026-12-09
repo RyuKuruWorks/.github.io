@@ -22,6 +22,24 @@ window.SITE_CONFIG = {
   // data-cf-beacon='{"token": "ここの英数字"}' の部分）。空のままだと計測しません。
   cfAnalyticsToken: "ae1cb3493707416baab3993deef517a6",
 
+  // ダウンロード前のアンケート（すべて任意）。回答は Google フォームに送ります。
+  // action と entries を入れるまでは、アンケートを出さずにそのままダウンロードします。
+  leadForm: {
+    // 例："https://docs.google.com/forms/d/e/1FAIpQL.../formResponse"
+    action: "",
+    // Google フォームの各質問の番号（例："entry.123456789"）
+    entries: {
+      product:  "",   // 製品名（自動で入ります）
+      industry: "",   // 業種
+      purpose:  "",   // 目的
+      company:  "",   // 会社名
+      name:     "",   // お名前
+      email:    ""    // メールアドレス
+    },
+    industries: ["製造業", "物流・倉庫", "運送", "小売・EC", "介護・福祉", "ビル管理・設備", "サービス業", "その他"],
+    purposes: ["業務で使えるか試したい", "ご依頼・ご購入を検討中", "参考・勉強のため", "その他"]
+  },
+
   categories: [
     { id: "tools",  name: "業務ツール" },
     { id: "logi",   name: "物流" },

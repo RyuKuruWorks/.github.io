@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>プライバシーポリシー｜RyuKuruWorks</title>
+  <meta name="description" content="RyuKuruWorks のプライバシーポリシー（個人情報の取り扱いについて）">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="index.css?v=3">
+  <script src="site-config.js?v=3"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="./" aria-label="RyuKuruWorks トップへ">
+        <span class="logo-mark" aria-hidden="true">RK</span>
+        <span class="logo-text">RyuKuruWorks</span>
+      </a>
+      <nav class="nav" aria-label="サイト内リンク">
+        <a href="./#works">制作物</a>
+        <a href="./#contact" class="nav-cta">ご相談</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="wrap narrow policy">
+      <h1 class="section-title">プライバシーポリシー</h1>
+      <p class="section-lead">RyuKuruWorks（以下「当方」）は、このサイト（https://ryukuruworks.github.io/）で取得する情報を、次のとおり取り扱います。</p>
+
+      <h2>1. 取得する情報</h2>
+      <h3>体験版のダウンロード前のアンケート（任意）</h3>
+      <ul>
+        <li>業種、ご利用の目的</li>
+        <li>会社名、お名前、メールアドレス（入力された場合のみ）</li>
+        <li>ダウンロードした体験版の製品名</li>
+      </ul>
+      <p>アンケートはすべて任意です。入力しなくても体験版はダウンロードできます。</p>
+      <h3>アクセス解析</h3>
+      <p>サイトの利用状況を把握するため、Cloudflare, Inc. の「Cloudflare Web Analytics」を利用しています。閲覧されたページ、参照元、ブラウザや端末の種類などを集計しますが、Cookie は使用せず、個人を特定する情報は取得しません。</p>
+
+      <h2>2. 利用目的</h2>
+      <ul>
+        <li>体験版・製品・サイトの改善のため</li>
+        <li>メールアドレスを入力された方に、体験版の更新や不具合の修正をお知らせするため</li>
+        <li>お問い合わせ・ご依頼への対応のため</li>
+      </ul>
+      <p>入力いただいた連絡先に、ご依頼の勧誘などの営業目的のご連絡はいたしません。ご依頼・ご相談は、ランサーズのメッセージで承ります。</p>
+
+      <h2>3. 保存と管理</h2>
+      <p>アンケートの回答は、Google LLC の提供する Google フォーム・Google スプレッドシートに保存します。アクセス権を当方に限り、漏えい・紛失を防ぐよう適切に管理します。利用目的を果たしたあとは、遅滞なく削除します。</p>
+
+      <h2>4. 第三者への提供</h2>
+      <p>法令に基づく場合を除き、ご本人の同意なく個人情報を第三者に提供することはありません。</p>
+
+      <h2>5. 開示・訂正・削除・利用停止のご請求</h2>
+      <p>ご本人から、保有している個人情報の開示・訂正・削除・利用停止のご請求があった場合は、ご本人であることを確認したうえで、遅滞なく対応します。メールでのお知らせが不要になった場合も、お知らせください。</p>
+
+      <h2>6. お問い合わせ窓口</h2>
+      <p>個人情報の取り扱いに関するお問い合わせは、ランサーズのメッセージ（RyuKuruWorks 宛て）でお願いします。<span id="lancers-link-wrap"></span>当方の住所・代表者の氏名は、ご請求があれば遅滞なくお知らせします。</p>
+
+      <h2>7. 改定</h2>
+      <p>このポリシーは、必要に応じて改定することがあります。改定後の内容は、このページに掲載した時点から適用します。</p>
+
+      <p class="policy-date">制定日：2026年12月9日<br>RyuKuruWorks</p>
+      <p><a class="btn btn-ghost" href="./">トップページへ戻る</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-name">RyuKuruWorks</p>
+      <p class="footer-copy">© 2026 RyuKuruWorks</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var cfg = window.SITE_CONFIG || {};
+      if (cfg.lancersUrl) {
+        var a = document.createElement("a");
+        a.href = cfg.lancersUrl; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = "（ランサーズのプロフィール）";
+        document.getElementById("lancers-link-wrap").appendChild(a);
+      }
+      if (cfg.cfAnalyticsToken) {
+        var s = document.createElement("script");
+        s.defer = true;
+        s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        s.setAttribute("data-cf-beacon", JSON.stringify({ token: cfg.cfAnalyticsToken }));
+        document.head.appendChild(s);
+      }
+    })();
+  </script>
+</body>
+</html>

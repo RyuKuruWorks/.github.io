@@ -277,3 +277,48 @@ h1, h2, h3 { line-height: 1.4; margin: 0; }
   .form-row { grid-template-columns: 1fr; }
   .contact-form, .message-box { padding: 18px; }
 }
+
+/* ===== ダウンロード前のアンケート ===== */
+.lead-dialog {
+  width: min(560px, 100% - 32px);
+  max-height: calc(100% - 32px);
+  padding: 0; border: none; border-radius: var(--radius);
+  box-shadow: 0 20px 60px rgba(20, 30, 50, .3);
+  color: var(--ink);
+}
+.lead-dialog::backdrop { background: rgba(20, 30, 50, .5); }
+.lead-form { position: relative; padding: 28px 28px 22px; }
+.lead-form h2 { font-size: 20px; }
+.lead-close {
+  position: absolute; top: 10px; right: 12px;
+  width: 36px; height: 36px; border: none; background: none;
+  font-size: 24px; line-height: 1; color: var(--muted); cursor: pointer;
+}
+.lead-close:hover { color: var(--ink); }
+.lead-product { margin: 4px 0 0; font-weight: 600; color: var(--accent); font-size: 14px; }
+.lead-lead { margin: 10px 0 18px; font-size: 14px; color: var(--ink-soft); }
+.lead-form label { display: block; margin-bottom: 14px; }
+.lead-form label > span { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 600; }
+.lead-form input[type=text], .lead-form input[type=email], .lead-form select {
+  width: 100%; font: inherit; font-size: 15px; padding: 9px 11px;
+  border: 1px solid #cdd3de; border-radius: 8px; background: #fff; color: var(--ink);
+}
+.lead-form input:focus, .lead-form select:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.lead-form .lead-agree { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; }
+.lead-form .lead-agree > span { font-weight: 400; margin: 0; }
+.lead-form .lead-agree input { margin-top: 5px; }
+.lead-error { margin: 0 0 12px; padding: 8px 12px; border-radius: 8px; background: #fdecec; color: #9b1c1c; font-size: 13px; }
+.lead-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.lead-form .note-small { margin-top: 14px; }
+.footer-sub a { color: #c9cfdb; }
+@media (max-width: 560px) {
+  .lead-form { padding: 24px 18px 18px; }
+  .lead-actions .btn { width: 100%; }
+}
+
+/* ===== プライバシーポリシー ===== */
+.policy h2 { font-size: 19px; margin-top: 40px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.policy h3 { font-size: 16px; margin-top: 20px; }
+.policy p, .policy li { color: var(--ink-soft); font-size: 15px; }
+.policy ul { padding-left: 1.3em; }
+.policy-date { margin-top: 40px; font-size: 14px; }
