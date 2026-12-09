@@ -1,41 +1,224 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<title>あなたのＨＰタイトル</title>
-<meta name="keywords" content="ページのキーワードA,B,C">
-<meta name="description" content="ページの説明">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="index.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RyuKuruWorks｜Python・C#で業務効率化</title>
+  <meta name="description" content="RyuKuruWorks（リュウクルワークス）のポートフォリオ。Excel・CSV集計の自動化、物流の出荷業務、点検台帳、報告のための記録・計算ツールなど、Windowsで動く体験版を無料で配布しています。">
+  <meta property="og:title" content="RyuKuruWorks｜Python・C#で業務効率化">
+  <meta property="og:description" content="手作業の多い業務を、使いやすい道具に。体験版をダウンロードしてすぐ試せます。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ryukuruworks.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="index.css">
+  <script src="site-config.js"></script>
 </head>
 <body>
-<div id="outer">
-<header><div id="header-container"><div id="head-inner"><h1>あなたのＨＰタイトル</h1>
-<p class="description">あなたのＨＰの説明文</p></div></div>
-</header>
-<div id="content-wrapper">
-<main>
-<div id="inner">
-<h2>記事ページ見出し・大</h2>
-<p>文章あれこれ</p>
-<h3>記事ページ見出し・中</h3>
-<p>文章あれこれ</p>
-<h4>記事ページ見出し・小</h4>
-<p>文章あれこれ</p>
-</div>
-</main>
-<aside>
-<div id="middle-inner">
-<div class="side-title">menu</div>
-<div class="side">
-<ul>
-<li>記事ページへのリンク</li>
-<li>記事ページへのリンク</li>
-</ul>
-</div>
-</div>
-</aside>
-</div>
-<footer>© 2010 あなたのホームページ</footer>
-</div></body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top" aria-label="RyuKuruWorks トップへ">
+        <span class="logo-mark" aria-hidden="true">RK</span>
+        <span class="logo-text">RyuKuruWorks</span>
+      </a>
+      <nav class="nav" aria-label="ページ内リンク">
+        <a href="#works">制作物</a>
+        <a href="#services">対応できること</a>
+        <a href="#flow">進め方</a>
+        <a href="#trial">体験版について</a>
+        <a href="#contact" class="nav-cta">ご相談</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <p class="hero-eyebrow">Python・C#で業務効率化</p>
+        <h1>毎日の手作業を、<br class="sp-only">使いやすい道具に。</h1>
+        <p class="hero-lead">
+          Excelの集計、出荷の準備、紙の点検表、報告のための記録。
+          手間のかかる作業を、すぐに使えるWindowsのアプリやWebの仕組みに置き換えます。
+          制作物はどれも、体験版をダウンロードしてその場で試せます。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">体験版を見る</a>
+          <a class="btn btn-ghost" href="#contact">相談する（無料）</a>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>20年</strong><span>ソフトウェア開発の経験</span></li>
+          <li><strong>8作品</strong><span>体験版を無料で配布</span></li>
+          <li><strong>週10時間</strong><span>平日夜・土日に対応</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="works" class="section">
+      <div class="wrap">
+        <h2 class="section-title">制作物と体験版</h2>
+        <p class="section-lead">
+          すべてWindows 10／11で動く体験版です。架空のサンプルデータが入っているので、ダウンロードしてすぐに画面を確かめられます。
+        </p>
+        <div class="filters" role="group" aria-label="分野で絞り込む" id="filters"></div>
+        <div class="cards" id="cards"></div>
+        <p class="note-small" id="releases-note"></p>
+      </div>
+    </section>
+
+    <section id="services" class="section section-alt">
+      <div class="wrap">
+        <h2 class="section-title">対応できること</h2>
+        <div class="services">
+          <article class="service">
+            <h3>業務の自動化・データ集計</h3>
+            <p>複数のExcel・CSVのとりまとめ、帳票・レポートの自動作成、定期的なデータ処理。</p>
+            <p class="service-tech">Python</p>
+          </article>
+          <article class="service">
+            <h3>Windows業務アプリ</h3>
+            <p>WPF・WinFormsでのツールの新規開発や、既存アプリの改修・機能追加。</p>
+            <p class="service-tech">C#</p>
+          </article>
+          <article class="service">
+            <h3>Webアプリ・API</h3>
+            <p>社内向けのWebアプリ、予約システム、API。スマホのブラウザで使える画面も作ります。</p>
+            <p class="service-tech">FastAPI／Django／ASP.NET Core</p>
+          </article>
+          <article class="service">
+            <h3>物流・出荷業務</h3>
+            <p>注文データからの送り状CSV・ピッキングリスト作成、トラックの到着予約と荷待ち時間の記録。</p>
+            <p class="service-tech">Python／C#</p>
+          </article>
+          <article class="service">
+            <h3>現場の記録のデジタル化</h3>
+            <p>紙の点検表を、スマホのブラウザで入力して事務所のPCで管理する仕組みに。写真・期限管理・報告書つき。</p>
+            <p class="service-tech">Python</p>
+          </article>
+          <article class="service">
+            <h3>報告のための記録・計算</h3>
+            <p>荷待ち時間・荷役時間の記録、CO2排出量（Scope1・2）の計算、介護の効果データの集計。計算の根拠を1件ずつ残します。</p>
+            <p class="service-tech">Python</p>
+          </article>
+        </div>
+        <p class="note-small">
+          ※報告書の作成・提出の代行や、法令・加算の対象になるかどうかの判断は行っていません（記録・計算の仕組みづくりを担当します）。
+        </p>
+      </div>
+    </section>
+
+    <section id="flow" class="section">
+      <div class="wrap">
+        <h2 class="section-title">進め方</h2>
+        <ol class="flow">
+          <li>
+            <span class="flow-num">1</span>
+            <h3>ご相談</h3>
+            <p>今の作業の流れと、使っているファイルを教えてください。仕様が決まっていなくても大丈夫です。</p>
+          </li>
+          <li>
+            <span class="flow-num">2</span>
+            <h3>ご提案・お見積り</h3>
+            <p>作るもの・範囲・納期・金額をまとめてお送りします。範囲を小さく始めることもできます。</p>
+          </li>
+          <li>
+            <span class="flow-num">3</span>
+            <h3>開発</h3>
+            <p>動くものを早めにお見せし、実際のデータ（ダミーで可）で確かめながら仕上げます。</p>
+          </li>
+          <li>
+            <span class="flow-num">4</span>
+            <h3>納品・サポート</h3>
+            <p>すぐ使える形のアプリと使い方の説明書をお渡しします。納品後の不具合にも対応します。</p>
+          </li>
+        </ol>
+        <p class="note-small">ご依頼・お支払いは、すべてランサーズを通して承ります。</p>
+      </div>
+    </section>
+
+    <section id="trial" class="section section-alt">
+      <div class="wrap narrow">
+        <h2 class="section-title">体験版について</h2>
+        <ul class="check-list">
+          <li>体験版は<strong>無料・無保証</strong>です。動作や画面を確かめるためにお使いください。</li>
+          <li>架空のサンプルデータが入っています。業務で使う場合は、ランサーズでの製品のご購入、またはご依頼をお願いします。</li>
+          <li>ソースコードは公開していません（プレミアムプランでお渡しします）。</li>
+        </ul>
+
+        <details class="faq">
+          <summary>「WindowsによってPCが保護されました」と表示されたら</summary>
+          <div class="faq-body">
+            <p>個人で配布しているアプリのため、初めて起動するときにこの画面が出ることがあります。</p>
+            <ol>
+              <li>画面の「<strong>詳細情報</strong>」を押します。</li>
+              <li>アプリ名が表示されたら「<strong>実行</strong>」を押します。</li>
+            </ol>
+            <p>心配な場合は、ダウンロードしたファイルをお使いのウイルス対策ソフトで確認してから起動してください。</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>ダウンロードしたファイルが見つからない</summary>
+          <div class="faq-body">
+            <p>多くの場合、パソコンの「ダウンロード」フォルダに保存されています。ブラウザのダウンロード一覧（Ctrl + J）からも開けます。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="wrap narrow">
+        <h2 class="section-title">ご相談・お見積り（無料）</h2>
+        <p class="section-lead">
+          ご連絡はランサーズのメッセージでお願いしています。下の欄に入力すると、ランサーズに貼り付けて送るための文面ができあがります。
+          <strong>このページから送信されることはありません。</strong>
+        </p>
+
+        <form class="contact-form" id="contact-form" autocomplete="off">
+          <label>
+            <span>ご相談の内容</span>
+            <select name="topic" id="topic"></select>
+          </label>
+          <label>
+            <span>今の作業の流れ（だれが、どのくらいの頻度で、何に時間がかかっているか）</span>
+            <textarea name="current" rows="4" placeholder="例：毎月、5店舗から届くExcelを手作業で1つの集計表にまとめていて、2日かかっている"></textarea>
+          </label>
+          <label>
+            <span>使っているファイルやシステム</span>
+            <input type="text" name="files" placeholder="例：Excel（店舗ごとに形式が違う）、会計ソフトのCSV">
+          </label>
+          <div class="form-row">
+            <label>
+              <span>ご希望の納期</span>
+              <input type="text" name="deadline" placeholder="例：来月末まで">
+            </label>
+            <label>
+              <span>ご予算の目安</span>
+              <input type="text" name="budget" placeholder="例：5万円前後">
+            </label>
+          </div>
+          <p class="note-small">※お客様名・個人情報・実際のデータは書かないでください。</p>
+          <button type="submit" class="btn btn-primary">文面を作る</button>
+        </form>
+
+        <div class="message-box" id="message-box" hidden>
+          <label for="message-text"><span>ランサーズに貼り付ける文面</span></label>
+          <textarea id="message-text" rows="10" readonly></textarea>
+          <div class="message-actions">
+            <button type="button" class="btn btn-primary" id="copy-btn">文面をコピー</button>
+            <a class="btn btn-ghost" id="lancers-link" target="_blank" rel="noopener">ランサーズを開く</a>
+          </div>
+          <p class="note-small" id="lancers-hint"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-name">RyuKuruWorks</p>
+      <p class="footer-sub">Python・C#で業務効率化｜対応：<span id="hours"></span></p>
+      <p class="footer-copy">© 2026 RyuKuruWorks</p>
+    </div>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
 </html>
