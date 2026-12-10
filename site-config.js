@@ -13,7 +13,9 @@ window.SITE_CONFIG = {
   // 製品ごとに固定のタグ（tag）でリリースを作り、
   // downloadBase + tag + "/" + file のURLでダウンロードします。
   downloadBase: "https://github.com/RyuKuruWorks/ryukuruworks-apps/releases/download/",
-  releasesPage: "https://github.com/RyuKuruWorks/ryukuruworks-apps/releases",
+  // 配布ページ（GitHub）への案内。空のままだと表示しません。
+  // 今はサイトで出していない製品の zip も並ぶので、出す製品がそろうまで空にしておく。
+  releasesPage: "",
 
   // ランサーズのプロフィールのURL（例："https://www.lancers.jp/profile/xxxxx"）
   // 空のままだと「ランサーズで RyuKuruWorks を検索」の案内になります。
@@ -71,7 +73,7 @@ window.SITE_CONFIG = {
       points: ["在庫の増減はすべて履歴に残る", "在庫を超える出庫を防止"],
       packages: ["在庫・備品管理アプリ", "ロケーション在庫・ピッキング"],
       tag: "inventory",
-      file: "",          // Releases に置いたら "Inventory.zip" にする
+      file: "",          // Releases に置いたら "InventoryManager.zip" にする（Releases に置き済み）
       image: ""
     },
     {
@@ -83,7 +85,7 @@ window.SITE_CONFIG = {
       points: ["二重予約を防止", "お客様向け画面と管理画面"],
       packages: ["予約受付Webシステム"],
       tag: "booking",
-      file: "",          // Releases に置いたら "Booking.zip" にする
+      file: "",          // Releases に置いたら "BookingApp.zip" にする（Releases に置き済み）
       image: ""
     },
     {
@@ -95,7 +97,7 @@ window.SITE_CONFIG = {
       points: ["郵便番号・電話番号の表記ゆれを修正", "問題のある注文は「要確認」一覧へ", "同じお届け先の注文を同梱候補としてお知らせ"],
       packages: ["注文CSV→送り状CSV変換"],
       tag: "shipping-csv",
-      file: "",          // Releases に置いたら "ShippingCsv.zip" にする
+      file: "ShipConv.zip",
       image: ""
     },
     {
@@ -107,7 +109,7 @@ window.SITE_CONFIG = {
       points: ["予約時刻より早く着いた分は荷待ちに数えない", "月別平均・1台ごとの明細・荷主別・運送会社別のCSV", "時刻の修正や除外は理由つきで記録"],
       packages: ["バース予約・受付ボード", "荷待ち時間の記録・報告（物流効率化法 対応）"],
       tag: "berth-booking",
-      file: "",          // Releases に置いたら "BerthBooking.zip" にする
+      file: "",          // Releases に置いたら "BerthBooking.zip" にする（Releases に置き済み）
       image: ""
     },
     {
@@ -120,7 +122,7 @@ window.SITE_CONFIG = {
       packages: ["CO2排出量（Scope1・2）計算"],
       note: "画面の数値はサンプルです。",
       tag: "co2",
-      file: "",          // Releases に置いたら "Co2Calculator.zip" にする
+      file: "",          // Releases に置いたら "CO2Report.zip" にする（Releases に置き済み）
       image: ""
     },
     {
@@ -133,7 +135,7 @@ window.SITE_CONFIG = {
       packages: ["生産性向上推進体制加算 効果データ集計"],
       note: "画面の数値はサンプルです。加算の届出・報告の代行や、算定できるかどうかの判断は行いません。",
       tag: "care-report",
-      file: "",          // Releases に置いたら "CareReport.zip" にする
+      file: "",          // Releases に置いたら "CareReport.zip" にする（Releases に置き済み）
       image: ""
     },
     {
@@ -145,7 +147,7 @@ window.SITE_CONFIG = {
       points: ["スマホのアプリのインストールは不要", "「否」や基準外の数値は不具合として自動登録", "職員ごとのログインと権限"],
       packages: ["設備点検台帳", "車両台帳・点検管理"],
       tag: "inspection-ledger",
-      file: "",          // Releases に置いたら "InspectionLedger.zip" にする
+      file: "",          // Releases に置いたら "InspectionLedger.zip" にする（Releases に置き済み）
       image: ""
     },
     {
@@ -157,7 +159,7 @@ window.SITE_CONFIG = {
       points: ["キーボード入力型のハンディスキャナをそのまま使える", "ケースのバーコードは入数の分だけ数える", "検品の端末はブラウザ（アプリのインストール不要）"],
       packages: ["バーコード照合検品"],
       tag: "barcode-check",
-      file: "",          // Releases に置いたら exe 名.zip にする（バッチが最後に表示する値）
+      file: "",          // Releases に置いたら "BarcodeCheck.zip" にする（Releases に置き済み）
       image: ""
     }
   ]
