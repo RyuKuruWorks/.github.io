@@ -25,7 +25,8 @@ window.SITE_CONFIG = {
   // data-cf-beacon='{"token": "ここの英数字"}' の部分）。空のままだと計測しません。
   cfAnalyticsToken: "ae1cb3493707416baab3993deef517a6",
 
-  // ダウンロード前のアンケート（すべて任意）。回答は Google フォームに送ります。
+  // ダウンロード前のアンケート（業種・目的のみ。どちらも任意）。回答は Google フォームに送ります。
+  // お名前・会社名・メールアドレスは集めない（ランサーズの外で連絡先を集めないため）。
   // action と entries を入れるまでは、アンケートを出さずにそのままダウンロードします。
   leadForm: {
     // 例："https://docs.google.com/forms/d/e/1FAIpQL.../formResponse"
@@ -34,10 +35,7 @@ window.SITE_CONFIG = {
     entries: {
       product:  "entry.1662344731",   // 製品名（自動で入ります）
       industry: "entry.1022805149",   // 業種
-      purpose:  "entry.1770697299",   // 目的
-      company:  "entry.1830529213",   // 会社名
-      name:     "entry.1104357173",   // お名前
-      email:    "entry.1785415868"    // メールアドレス
+      purpose:  "entry.1770697299"    // 目的
     },
     industries: ["製造業", "物流・倉庫", "運送", "小売・EC", "介護・福祉", "ビル管理・設備", "サービス業", "その他"],
     purposes: ["業務で使えるか試したい", "ご依頼・ご購入を検討中", "参考・勉強のため", "その他"]

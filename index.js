@@ -51,7 +51,6 @@
     leadTarget.product = p.name;
     leadTarget.url = url;
     document.getElementById("lead-product").textContent = p.name;
-    document.getElementById("lead-error").hidden = true;
     leadDialog.showModal();
   }
 
@@ -64,7 +63,7 @@
     var data = new FormData();
     var any = false;
     if (leadEntries.product) data.append(leadEntries.product, leadTarget.product);
-    ["industry", "purpose", "company", "name", "email"].forEach(function (k) {
+    ["industry", "purpose"].forEach(function (k) {
       var v = (leadForm.elements[k].value || "").trim();
       if (v && leadEntries[k]) { data.append(leadEntries[k], v); any = true; }
     });
@@ -78,21 +77,6 @@
   if (leadForm) {
     leadForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      var personal = ["company", "name", "email"].some(function (k) {
-        return (leadForm.elements[k].value || "").trim() !== "";
-      });
-      var err = document.getElementById("lead-error");
-      if (personal && !leadForm.elements.agree.checked) {
-        err.textContent = "会社名・お名前・メールアドレスを入力した場合は、プライバシーポリシーへの同意が必要です。";
-        err.hidden = false;
-        return;
-      }
-      var email = (leadForm.elements.email.value || "").trim();
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        err.textContent = "メールアドレスの形を確認してください。";
-        err.hidden = false;
-        return;
-      }
       var btn = document.getElementById("lead-submit");
       btn.disabled = true;
       btn.textContent = "送信中…";

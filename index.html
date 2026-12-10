@@ -10,8 +10,8 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ryukuruworks.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="index.css?v=9">
-  <script src="site-config.js?v=9"></script>
+  <link rel="stylesheet" href="index.css?v=10">
+  <script src="site-config.js?v=10"></script>
 </head>
 <body>
   <header class="site-header">
@@ -217,23 +217,13 @@
       <button type="button" class="lead-close" id="lead-close" aria-label="閉じる">×</button>
       <h2 id="lead-title">ダウンロードの前に（任意）</h2>
       <p class="lead-product">「<span id="lead-product"></span>」の体験版</p>
-      <p class="lead-lead">今後の改善の参考にさせてください。<strong>すべて任意</strong>で、入力しなくてもダウンロードできます。</p>
+      <p class="lead-lead">今後の改善の参考にさせてください。<strong>どちらも任意</strong>で、入力しなくてもダウンロードできます。お名前や連絡先はうかがいません。</p>
 
       <div class="form-row">
         <label><span>業種</span><select name="industry"></select></label>
         <label><span>目的</span><select name="purpose"></select></label>
       </div>
-      <div class="form-row">
-        <label><span>会社名</span><input type="text" name="company" autocomplete="organization"></label>
-        <label><span>お名前</span><input type="text" name="name" autocomplete="name"></label>
-      </div>
-      <label><span>メールアドレス</span><input type="email" name="email" autocomplete="email" placeholder="体験版の更新のお知らせを希望する場合"></label>
-
-      <label class="lead-agree">
-        <input type="checkbox" name="agree">
-        <span><a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意する（会社名・お名前・メールアドレスを入力した場合）</span>
-      </label>
-      <p class="lead-error" id="lead-error" role="alert" hidden></p>
+      <p class="note-small lead-privacy">回答はダウンロードした製品名とともに集計し、製品の改善だけに使います（<a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>）。</p>
 
       <div class="lead-actions">
         <button type="submit" class="btn btn-primary" id="lead-submit">送信してダウンロード</button>
@@ -251,6 +241,6 @@
     </div>
   </footer>
 
-  <script src="index.js?v=9"></script>
+  <script src="index.js?v=10"></script>
 </body>
 </html>

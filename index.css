@@ -310,6 +310,7 @@ h1, h2, h3 { line-height: 1.4; margin: 0; }
 .lead-error { margin: 0 0 12px; padding: 8px 12px; border-radius: 8px; background: #fdecec; color: #9b1c1c; font-size: 13px; }
 .lead-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .lead-form .note-small { margin-top: 14px; }
+.lead-form .lead-privacy { margin: 0 0 16px; }
 .footer-sub a { color: #c9cfdb; }
 @media (max-width: 560px) {
   .lead-form { padding: 24px 18px 18px; }
