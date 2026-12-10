@@ -91,6 +91,71 @@
     document.getElementById("lead-close").addEventListener("click", function () { leadDialog.close(); });
   }
 
+  /* ---------- 準備中の製品の体験版リクエスト（任意） ---------- */
+  var reqDialog = document.getElementById("req-dialog");
+  var reqForm = document.getElementById("req-form");
+  var reqProduct = "";
+  var reqPurposes = lead.requestPurposes || ["自社の業務で試したい", "ご依頼・ご購入を検討中", "参考・勉強のため", "その他"];
+  var lancersHref = cfg.lancersUrl || "https://www.lancers.jp/";
+
+  if (reqForm) {
+    fillOptions(reqForm.elements.industry, lead.industries);
+    fillOptions(reqForm.elements.purpose, reqPurposes);
+    // 自由記述は、Google フォームに質問を足して entries.wish を入れたときだけ出す
+    if (!leadEntries.wish) document.getElementById("req-wish-row").style.display = "none";
+    document.getElementById("req-lancers").href = lancersHref;
+  }
+
+  function showReqStep(done) {
+    document.getElementById("req-input").hidden = done;
+    document.getElementById("req-done").hidden = !done;
+  }
+
+  function openRequest(p) {
+    // フォームが使えないとき（未設定・古いブラウザ）は、ご相談の欄へ案内する
+    if (!leadEnabled() || !reqDialog) {
+      var contact = document.getElementById("contact");
+      if (contact) contact.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    reqProduct = p.name;
+    document.getElementById("req-product").textContent = p.name;
+    reqForm.reset();
+    showReqStep(false);
+    reqDialog.showModal();
+  }
+
+  function sendRequest() {
+    var data = new FormData();
+    // 製品名の頭に【リクエスト】を付けて、ダウンロードの回答と見分ける
+    if (leadEntries.product) data.append(leadEntries.product, "【リクエスト】" + reqProduct);
+    ["industry", "purpose", "wish"].forEach(function (k) {
+      var f = reqForm.elements[k];
+      var v = f ? (f.value || "").trim() : "";
+      if (v && leadEntries[k]) data.append(leadEntries[k], v);
+    });
+    var post = fetch(lead.action, { method: "POST", mode: "no-cors", body: data }).catch(function () {});
+    var timeout = new Promise(function (r) { setTimeout(r, 2000); });
+    return Promise.race([post, timeout]);
+  }
+
+  if (reqForm) {
+    reqForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btn = document.getElementById("req-submit");
+      btn.disabled = true;
+      btn.textContent = "送信中…";
+      sendRequest().then(function () {
+        btn.disabled = false;
+        btn.textContent = "リクエストを送る";
+        showReqStep(true);
+      });
+    });
+    ["req-close", "req-cancel", "req-ok"].forEach(function (id) {
+      document.getElementById(id).addEventListener("click", function () { reqDialog.close(); });
+    });
+  }
+
   /* ---------- 制作物のカード ---------- */
   var cardsEl = document.getElementById("cards");
 
@@ -143,7 +208,8 @@
         openLead(p, action.href);
       });
     } else {
-      action = el("span", { className: "btn btn-disabled btn-block", "aria-disabled": "true", text: "体験版 準備中" });
+      action = el("button", { type: "button", className: "btn btn-request btn-block", text: "体験版をリクエスト" });
+      action.addEventListener("click", function () { openRequest(p); });
     }
 
     return el("article", { className: "card", "data-cats": (p.categories || []).join(" ") }, [

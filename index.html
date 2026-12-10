@@ -10,8 +10,8 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ryukuruworks.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="index.css?v=11">
-  <script src="site-config.js?v=11"></script>
+  <link rel="stylesheet" href="index.css?v=12">
+  <script src="site-config.js?v=12"></script>
 </head>
 <body>
   <header class="site-header">
@@ -233,6 +233,40 @@
     </form>
   </dialog>
 
+  <dialog class="lead-dialog" id="req-dialog" aria-labelledby="req-title">
+    <form class="lead-form" id="req-form" novalidate>
+      <button type="button" class="lead-close" id="req-close" aria-label="閉じる">×</button>
+      <div id="req-input">
+        <h2 id="req-title">体験版をリクエスト</h2>
+        <p class="lead-product">「<span id="req-product"></span>」</p>
+        <p class="lead-lead">この製品の体験版は準備中です。リクエストの多い製品から順に公開します。<strong>入力はすべて任意</strong>で、空のまま送ってもリクエストとして数えます。お名前や連絡先はうかがいません。</p>
+
+        <div class="form-row">
+          <label><span>業種</span><select name="industry"></select></label>
+          <label><span>目的</span><select name="purpose"></select></label>
+        </div>
+        <label id="req-wish-row"><span>試したい業務・ほしい機能（任意）</span>
+          <textarea name="wish" rows="3" maxlength="300" placeholder="例：楽天とAmazonの注文をまとめて、ヤマトの送り状を作りたい"></textarea>
+          <small class="note-small">お名前・会社名・連絡先は書かないでください。</small>
+        </label>
+        <p class="note-small lead-privacy">回答はリクエストした製品名とともに集計し、公開する順番を決めるためと製品の改善だけに使います（<a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>）。</p>
+
+        <div class="lead-actions">
+          <button type="submit" class="btn btn-primary" id="req-submit">リクエストを送る</button>
+          <button type="button" class="btn btn-ghost" id="req-cancel">やめる</button>
+        </div>
+      </div>
+      <div id="req-done" hidden>
+        <h2>リクエストを受け付けました</h2>
+        <p class="lead-lead">ありがとうございます。公開したら、このページのボタンが「体験版をダウンロード」に変わります。</p>
+        <p class="lead-lead">急ぎで試したい・業務で使いたい場合は、ランサーズの <a id="req-lancers" target="_blank" rel="noopener">RyuKuruWorks</a> にメッセージでご相談ください。</p>
+        <div class="lead-actions">
+          <button type="button" class="btn btn-primary" id="req-ok">閉じる</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p class="footer-name">RyuKuruWorks</p>
@@ -241,6 +275,6 @@
     </div>
   </footer>
 
-  <script src="index.js?v=11"></script>
+  <script src="index.js?v=12"></script>
 </body>
 </html>

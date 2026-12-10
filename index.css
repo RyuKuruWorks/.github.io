@@ -78,6 +78,8 @@ h1, h2, h3 { line-height: 1.4; margin: 0; }
 .btn-ghost { background: #fff; color: var(--accent); border-color: var(--accent); }
 .btn-ghost:hover { background: var(--accent-soft); }
 .btn-disabled { background: var(--bg-alt); color: var(--muted); border-color: var(--line); cursor: default; }
+.btn-request { background: #fff; color: var(--accent); border-color: var(--accent); border-style: dashed; cursor: pointer; }
+.btn-request:hover { background: var(--accent-soft); border-style: solid; }
 .btn-block { width: 100%; }
 
 /* ===== ヒーロー ===== */
@@ -299,11 +301,12 @@ h1, h2, h3 { line-height: 1.4; margin: 0; }
 .lead-lead { margin: 10px 0 18px; font-size: 14px; color: var(--ink-soft); }
 .lead-form label { display: block; margin-bottom: 14px; }
 .lead-form label > span { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 600; }
-.lead-form input[type=text], .lead-form input[type=email], .lead-form select {
+.lead-form input[type=text], .lead-form input[type=email], .lead-form select, .lead-form textarea {
   width: 100%; font: inherit; font-size: 15px; padding: 9px 11px;
   border: 1px solid #cdd3de; border-radius: 8px; background: #fff; color: var(--ink);
 }
-.lead-form input:focus, .lead-form select:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.lead-form textarea { resize: vertical; font: inherit; }
+.lead-form input:focus, .lead-form select:focus, .lead-form textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
 .lead-form .lead-agree { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; }
 .lead-form .lead-agree > span { font-weight: 400; margin: 0; }
 .lead-form .lead-agree input { margin-top: 5px; }
