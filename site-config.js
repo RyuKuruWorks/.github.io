@@ -36,14 +36,14 @@ window.SITE_CONFIG = {
     InspectionLedger: "50,000円〜"
   },
   downloads: {
-    SalesReport: "",
+    SalesReport: "https://github.com/RyuKuruWorks/ryukuruworks-apps/releases/download/excel-report/SalesReport.zip",
     InventoryManager: "",
-    BookingApp: "",
-    ShipConv: "",
+    BookingApp: "https://github.com/RyuKuruWorks/ryukuruworks-apps/releases/download/booking/BookingApp.zip",
+    ShipConv: "https://github.com/RyuKuruWorks/ryukuruworks-apps/releases/download/shipping-csv/ShipConv.zip",
     BerthBooking: "",
     CO2Report: "",
     CareReport: "",
     InspectionLedger: "",
-    BarcodeCheck: ""
+    BarcodeCheck: "https://github.com/RyuKuruWorks/ryukuruworks-apps/releases/download/barcode-check/BarcodeCheck.zip"
   }
 };
