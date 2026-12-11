@@ -1,283 +1,950 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RyuKuruWorks｜Python・C#で業務効率化</title>
-  <meta name="description" content="RyuKuruWorks（リュウクルワークス）のポートフォリオ。Excel・CSV集計の自動化、物流の出荷業務、点検台帳、報告のための記録・計算ツールなど、Windowsで動く体験版を無料で配布しています。">
-  <meta property="og:title" content="RyuKuruWorks｜Python・C#で業務効率化">
-  <meta property="og:description" content="手作業の多い業務を、使いやすい道具に。体験版をダウンロードしてすぐ試せます。">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ryukuruworks.github.io/">
-  <link rel="canonical" href="https://ryukuruworks.github.io/">
-  <!-- Google Search Console の所有権の確認（消さないこと） -->
-  <meta name="google-site-verification" content="ZtcG77u-Wy4dTwDSInDr5X1wJntm4doEoHdbt027P4Y">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="index.css?v=12">
-  <script src="site-config.js?v=12"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python・C#で業務効率化ツール開発｜Excel集計・物流の出荷業務の自動化｜RyuKuruWorks</title>
+<meta name="description" content="ソフトウェア開発20年のフリーランスエンジニア RyuKuruWorks。Python・C#で、Excel・CSV集計の自動化、送り状CSVの作成やピッキングなど物流・出荷業務の効率化、物流効率化法に対応した荷待ち時間の記録・報告、CO2排出量（Scope1・2）の計算ツール、介護の生産性向上推進体制加算の効果データ集計、スマホで入力する設備・車両の点検台帳、社内向けWebアプリ・Windows業務アプリの開発をお手伝いします。">
+<link rel="canonical" href="https://ryukuruworks.github.io/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B6B63">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<!-- SNSでシェアされたときの表示 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RyuKuruWorks">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://ryukuruworks.github.io/">
+<meta property="og:title" content="Python・C#で業務効率化ツール開発｜Excel集計・物流の出荷業務の自動化｜RyuKuruWorks">
+<meta property="og:description" content="ソフトウェア開発20年のフリーランスエンジニア RyuKuruWorks。Python・C#で、Excel・CSV集計の自動化、送り状CSVの作成やピッキングなど物流・出荷業務の効率化、物流効率化法に対応した荷待ち時間の記録・報告、CO2排出量（Scope1・2）の計算ツール、介護の生産性向上推進体制加算の効果データ集計、スマホで入力する設備・車両の点検台帳、社内向けWebアプリ・Windows業務アプリの開発をお手伝いします。">
+<meta property="og:image" content="https://ryukuruworks.github.io/images/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- 検索エンジン向けの構造化データ -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://ryukuruworks.github.io/#website",
+   "url": "https://ryukuruworks.github.io/",
+   "name": "RyuKuruWorks",
+   "inLanguage": "ja"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://ryukuruworks.github.io/#person",
+   "name": "RyuKuruWorks",
+   "url": "https://ryukuruworks.github.io/",
+   "jobTitle": "ソフトウェアエンジニア（Python・C#）",
+   "description": "ソフトウェア開発20年。業務の自動化ツール、Webアプリ、Windows業務アプリの開発を行っています。",
+   "knowsAbout": [
+    "Python",
+    "C#",
+    ".NET",
+    "WPF",
+    "FastAPI",
+    "pandas",
+    "Excel自動化",
+    "業務効率化",
+    "Webアプリ開発",
+    "API開発",
+    "物流業務の効率化",
+    "送り状CSV作成",
+    "ピッキングリスト",
+    "バース予約",
+    "物流効率化法",
+    "荷待ち時間の記録",
+    "CO2排出量の計算",
+    "Scope1・Scope2",
+    "生産性向上推進体制加算",
+    "介護 タイムスタディ",
+    "設備点検",
+    "点検報告書",
+    "車両管理"
+   ],
+   "knowsLanguage": "ja"
+  },
+  {
+   "@type": "ProfessionalService",
+   "@id": "https://ryukuruworks.github.io/#service",
+   "name": "RyuKuruWorks",
+   "url": "https://ryukuruworks.github.io/",
+   "description": "ソフトウェア開発20年のフリーランスエンジニア RyuKuruWorks。Python・C#で、Excel・CSV集計の自動化、送り状CSVの作成やピッキングなど物流・出荷業務の効率化、物流効率化法に対応した荷待ち時間の記録・報告、CO2排出量（Scope1・2）の計算ツール、介護の生産性向上推進体制加算の効果データ集計、スマホで入力する設備・車両の点検台帳、社内向けWebアプリ・Windows業務アプリの開発をお手伝いします。",
+   "provider": {
+    "@id": "https://ryukuruworks.github.io/#person"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "日本"
+   },
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "対応できる開発",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "業務の自動化・データ集計（Python）"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Webアプリ・API開発（Python・C#）"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Windows業務アプリ・ツール開発（C#）"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "物流・出荷業務の効率化（送り状CSV・ピッキング・バース予約）"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "物流効率化法への対応（荷待ち時間・荷役時間の記録と報告用CSV）"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "CO2排出量（Scope1・Scope2）の計算ツール"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "介護の生産性向上推進体制加算 効果データの集計ツール"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "スマホで入力する設備・車両の点検台帳（写真入り報告書つき）"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@type": "ItemList",
+   "name": "制作物",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "売上ファイル集計レポート自動化ツール",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "author": {
+       "@id": "https://ryukuruworks.github.io/#person"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "在庫・備品管理デスクトップアプリ（ロケーション・ピッキング機能つき）",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "author": {
+       "@id": "https://ryukuruworks.github.io/#person"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "予約受付Webアプリ",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "author": {
+       "@id": "https://ryukuruworks.github.io/#person"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "注文CSV→送り状CSV変換ツール",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "author": {
+       "@id": "https://ryukuruworks.github.io/#person"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "バース予約・受付ボード（荷待ち時間の報告機能つき）",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "author": {
+       "@id": "https://ryukuruworks.github.io/#person"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "CO2排出量（Scope1・Scope2）計算ツール",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "author": {
+       "@id": "https://ryukuruworks.github.io/#person"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "生産性向上推進体制加算 効果データ集計ツール",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "author": {
+       "@id": "https://ryukuruworks.github.io/#person"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "設備点検台帳（PC管理＋スマホのブラウザ入力）",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "author": {
+       "@id": "https://ryukuruworks.github.io/#person"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "item": {
+      "@type": "SoftwareApplication",
+      "name": "バーコード照合検品（入荷・出荷）",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "author": {
+       "@id": "https://ryukuruworks.github.io/#person"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F6F3}
+a{color:#0B6B63}a:hover{color:#084D47}
+</style>
+<style>
+html{scroll-behavior:smooth}
+/* スマートフォンでは見出しと余白を小さくする */
+.dl-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:#0B6B63;color:#FFFFFF !important;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px}
+.dl-btn:hover{background:#084D47}
+.dl-btn[aria-disabled="true"]{background:#B9C2BF;cursor:default}
+.dl-note{font-size:13px;color:#5A605C;margin:0}
+.lc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;white-space:nowrap;background:#C0552B;color:#FFFFFF !important;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px}
+.lc-btn:hover{background:#9C4321}
+.lc-price{font-weight:700;background:rgba(255,255,255,.2);border-radius:6px;padding:2px 8px;font-size:14px}
+.lc-price:empty{display:none}
+@media (max-width:480px){.dl .lc-btn,.dl .dl-btn{width:100%}}
+.dl-btn.dl-sub{background:#FFFFFF;color:#0B6B63 !important;border:1.5px solid #0B6B63}
+.dl-btn.dl-sub:hover{background:#E7F2F0}
+.dl-btn.dl-sub[aria-disabled="true"]{background:#FFFFFF;color:#8A938F !important;border-color:#C9CFCC}
+.od-steps{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.od-steps li{flex:1 1 240px;display:flex;gap:10px;align-items:center;background:#FFFFFF;border:1px solid #DEDED8;border-radius:10px;padding:12px 14px;font-size:14px;color:#3F4441}
+.od-steps b{flex:none;width:28px;height:28px;border-radius:50%;background:#0B6B63;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif}
+.od-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.od-card{background:#FFFFFF;border:1px solid #DEDED8;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.od-card h3{margin:0;font-size:18px;font-weight:700;line-height:1.4}
+.od-tag{margin:0;font-size:13px;font-weight:700;color:#0B6B63}
+.od-desc{margin:0;font-size:14px;color:#3F4441;flex:1}
+.od-price{margin:4px 0 6px;font-size:14px;color:#3F4441;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.od-price b{font-size:24px;color:#C0552B;font-family:'Space Grotesk',sans-serif}
+.od-price span{margin-left:auto;font-size:13px;color:#5A605C}
+
+.cform{background:#FFFFFF;border:1px solid #DEDED8;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px;max-width:760px}
+.cf-row{display:flex;flex-wrap:wrap;gap:16px}
+.cf-row > .cf-field{flex:1 1 260px}
+.cf-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cf-field label{font-weight:700;font-size:15px}
+.req{display:inline-block;margin-left:8px;padding:0 6px;border-radius:4px;background:#FCEBDD;color:#9A3D0B;font-size:12px;font-weight:700;vertical-align:2px}
+.cform select,.cform textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid #B9C2BF;border-radius:8px;background:#FFFFFF;color:#1D1F1E;width:100%;box-sizing:border-box}
+.cform textarea{resize:vertical}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:3px solid #9FD3CC;border-color:#0B6B63}
+.cform [aria-invalid="true"]{border-color:#B3261E}
+.cf-hint{margin:0;font-size:13px;color:#5A605C}
+.cf-submit{min-height:48px;padding:0 32px;border:0;border-radius:8px;background:#0B6B63;color:#FFFFFF;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.cf-submit:disabled{background:#B9C2BF;cursor:default}
+.cf-steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:#3F4441}
+.cf-steps b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-right:6px;border-radius:50%;background:#0B6B63;color:#FFFFFF;font-size:12px}
+.cf-result{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid #9FD3CC;border-radius:10px;background:#F2FAF8}
+.cf-result[hidden]{display:none}
+.cf-result label{font-weight:700;font-size:15px}
+.cform textarea[readonly]{background:#FFFFFF;color:#1D1F1E}
+a.cf-submit{display:inline-flex;align-items:center;text-decoration:none;color:#FFFFFF}
+.cf-sub{min-height:44px;padding:0 20px;border:1.5px solid #0B6B63;border-radius:8px;background:#FFFFFF;color:#0B6B63;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.cf-status:empty{display:none}
+.cf-status{padding:12px 14px;border-radius:8px;font-size:15px}
+.cf-status.ok{background:#E3F4EA;color:#1F6B3F}
+.cf-status.err{background:#FDECEA;color:#B3261E}
+@media (max-width: 600px){
+  .cform{padding:20px}
+  h1{font-size:30px !important}
+  h2{font-size:24px !important}
+  #top > div{padding:48px 20px 56px !important}
+  section > div{padding-top:56px !important;padding-bottom:56px !important}
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "小さな作業の自動化でも相談できますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "はい。「毎月30分かかっている集計を短くしたい」といった小さなご依頼も歓迎です。今の作業の流れを伺ったうえで、自動化できる範囲をご提案します。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "仕様が決まっていなくても大丈夫ですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "大丈夫です。困っていることや、今使っているExcelファイルの例を見せていただければ、作るものの範囲を一緒に整理します。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "納品物には何が含まれますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "すぐに使える形のアプリケーション（Windows用の実行ファイルや、設置済みのWebアプリ）と、使い方の説明書をお渡しします。ソースコードの納品は、ご希望に応じてご相談ください。納品後に見つかった不具合にも対応します。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "どんな環境で動くものを作れますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Windowsのデスクトップアプリ（C#・WPF）、Pythonのツール、ブラウザで使うWebアプリに対応しています。お使いの環境に合わせてご提案します。"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="logo" href="#top" aria-label="RyuKuruWorks トップへ">
-        <span class="logo-mark" aria-hidden="true">RK</span>
-        <span class="logo-text">RyuKuruWorks</span>
-      </a>
-      <nav class="nav" aria-label="ページ内リンク">
-        <a href="#works">制作物</a>
-        <a href="#services">対応できること</a>
-        <a href="#flow">進め方</a>
-        <a href="#trial">体験版について</a>
-        <a href="#contact" class="nav-cta">ご相談</a>
-      </nav>
+<div style="font-family: 'Noto Sans JP', system-ui, sans-serif; color: #1D1F1E; background: #F6F6F3; line-height: 1.7; min-height: 100%">
+
+<header style="border-bottom: 1px solid #DEDED8; background: #FFFFFF">
+<div style="max-width: 1120px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="#top" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #1D1F1E; text-decoration: none; letter-spacing: 0.02em">RyuKuruWorks</a>
+<nav aria-label="ページ内メニュー" style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 15px">
+<a href="#services" style="color: #3F4441; text-decoration: none">できること</a>
+<a href="#works" style="color: #3F4441; text-decoration: none">制作物</a>
+<a href="#skills" style="color: #3F4441; text-decoration: none">スキル・経歴</a>
+<a href="#order" style="color: #3F4441; text-decoration: none">料金・ご依頼</a>
+<a href="#flow" style="color: #3F4441; text-decoration: none">ご依頼の流れ</a>
+<a href="#faq" style="color: #3F4441; text-decoration: none">よくある質問</a>
+<a href="#contact" style="color: #3F4441; text-decoration: none">お問い合わせ</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section id="top" style="background: #FFFFFF; border-bottom: 1px solid #DEDED8">
+<div style="max-width: 1120px; margin: 0 auto; padding: 88px 24px 80px; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 500; color: #0B6B63; letter-spacing: 0.08em">PYTHON / C# SOFTWARE DEVELOPER</p>
+<h1 style="margin: 0; font-size: 44px; line-height: 1.35; font-weight: 700; max-width: 820px">ソフトウェア開発20年の経験で、<br>手作業の多い業務をツールで楽にします。</h1>
+<p style="margin: 0; font-size: 18px; color: #3F4441; max-width: 720px">Excel・CSVの集計の自動化、物流・出荷業務の効率化、荷待ち時間やCO2排出量の記録・計算、社内向けのWebアプリやWindowsツールの開発を、PythonとC#でお手伝いします。小さなご相談からお気軽にどうぞ。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+<a href="#contact" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; background: #0B6B63; color: #FFFFFF; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 16px">相談してみる</a>
+<a href="#works" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border: 1.5px solid #0B6B63; color: #0B6B63; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 16px">制作物を見る</a>
+</div>
+</div>
+</section>
+
+<section id="services">
+<div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">できること</h2>
+<p style="margin: 0; color: #4A504C; font-size: 16px">「毎月同じ作業に時間がかかっている」「Excelの管理が限界」といったお悩みを、使いやすい道具に変えます。</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #0B6B63; font-size: 15px">01 / Python</p>
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">業務の自動化・データ集計</h3>
+<p style="margin: 0; font-size: 15px; color: #3F4441">複数のExcel・CSVのとりまとめ、帳票やレポートの自動作成、定期的なデータ処理などを、ボタン1つ・コマンド1つで終わるようにします。</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #0B6B63; font-size: 15px">02 / Python・C#</p>
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">Webアプリ・API開発</h3>
+<p style="margin: 0; font-size: 15px; color: #3F4441">FastAPI・Django・ASP.NET Coreを使った社内向けWebアプリやAPIの開発。サーバー側の設計から、運用しやすい形での納品まで対応します。</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #0B6B63; font-size: 15px">03 / C#</p>
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">Windows業務アプリ・ツール</h3>
+<p style="margin: 0; font-size: 15px; color: #3F4441">WPF・WinFormsによるデスクトップツールの新規開発や、既存アプリの改修・機能追加。現場の方が迷わず使える画面づくりを大切にしています。</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #0B6B63; font-size: 15px">04 / 物流・出荷</p>
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">物流・出荷業務の効率化</h3>
+<p style="margin: 0; font-size: 15px; color: #3F4441">注文データから送り状CSVやピッキングリストを自動で作成。バーコードでの入荷・出荷検品、トラックの到着時刻の予約や荷待ち時間の記録の仕組みもお作りします。</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #0B6B63; font-size: 15px">05 / 法対応・環境・介護</p>
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">報告のための記録・計算</h3>
+<p style="margin: 0; font-size: 15px; color: #3F4441">物流効率化法で求められる荷待ち時間・荷役時間の記録と報告用CSV、取引先から頼まれるCO2排出量（Scope1・2）の計算、介護の生産性向上推進体制加算の効果データの集計を、正しく・根拠が残る形で仕組みにします。</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700">こんなご依頼に対応します</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px; font-size: 15px; color: #3F4441">
+<li style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 8px; padding: 10px 14px">Excelの集計・転記作業を自動化したい</li>
+<li style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 8px; padding: 10px 14px">複数のCSVファイルをまとめて1つの表にしたい</li>
+<li style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 8px; padding: 10px 14px">毎月の帳票・レポート作成を自動にしたい</li>
+<li style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 8px; padding: 10px 14px">Excel・Accessで管理している台帳をアプリにしたい</li>
+<li style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 8px; padding: 10px 14px">社内向けの簡単なWebアプリや予約システムがほしい</li>
+<li style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 8px; padding: 10px 14px">既存のC#（WPF・WinForms）アプリを改修したい</li>
+<li style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 8px; padding: 10px 14px">PythonのスクリプトをGUIで使えるようにしたい</li>
+<li style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 8px; padding: 10px 14px">業務システムとデータをやり取りするAPIを作りたい</li>
+<li style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 8px; padding: 10px 14px">複数モールの注文CSVを、送り状発行用の形式に変換したい</li>
+<li style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 8px; padding: 10px 14px">保管場所（棚番）順のピッキングリストを自動で作りたい</li>
+<li style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 8px; padding: 10px 14px">トラックの到着を予約制にして、荷待ちを減らしたい</li>
+<li style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 8px; padding: 10px 14px">物流効率化法に向けて、荷待ち時間・荷役時間を記録して報告したい</li>
+<li style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 8px; padding: 10px 14px">取引先から頼まれたCO2排出量（Scope1・2）を計算したい</li>
+<li style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 8px; padding: 10px 14px">生産性向上推進体制加算のデータ（タイムスタディなど）を集計したい</li>
+<li style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 8px; padding: 10px 14px">紙の点検表をやめて、設備や車両の点検をスマホで記録したい</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="works" style="background: #FFFFFF; border-top: 1px solid #DEDED8; border-bottom: 1px solid #DEDED8">
+<div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">制作物</h2>
+<p style="margin: 0; color: #4A504C; font-size: 16px">どの制作物も、Windows で動く体験版のアプリをダウンロードして、サンプルデータですぐに試せます。</p>
+<p class="dl-note">体験版は動作を確かめていただくためのものです（無料・無保証、架空のサンプルデータ入り）。インストールは不要で、ダウンロードした exe をダブルクリックすると起動します。Webアプリ（予約受付・バース予約・設備点検台帳）は、そのパソコンの中でサーバーとして動き、ブラウザで画面が開きます。初めて起動するときに Windows の「PC が保護されました」が表示された場合は、「詳細情報」→「実行」を押してください。業務での本格的なご利用は、<a href="#order">ランサーズのパッケージ</a>からご依頼ください。</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; border: 1px solid #DEDED8; border-radius: 12px; padding: 32px; background: #FAFAF8">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 14px; color: #0B6B63; font-weight: 700">Python ／ pandas ／ openpyxl</p>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">売上ファイル集計レポート自動化ツール</h3>
+<p style="margin: 0; font-size: 15px; color: #3F4441">店舗ごとに形式がバラバラなCSV・Excelの売上ファイルをフォルダごと読み込み、月別・店舗別・商品別の集計表とグラフ付きのExcelレポートを1コマンドで作成します。</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; color: #3F4441; display: flex; flex-direction: column; gap: 4px">
+<li>列名のゆれ（「日付」「売上日」「date」など）や文字コードの違いを自動で吸収</li>
+<li>「1,200円」のような表記も数値として読み取り</li>
+<li>読めなかった行は「どのファイルの何行目か」と理由をレポートに記録</li>
+<li>自動テスト付きで、変更のたびに動作を確認</li>
+</ul>
+<div class="dl" style="display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center"><a href="#order" data-package="SalesReport" class="lc-btn">ランサーズで依頼する<span class="lc-price" data-price="SalesReport"></span></a><a href="#" data-download="SalesReport" class="dl-btn dl-sub">体験版をダウンロード（Windows）</a><a href="#contact" data-tool="売上ファイル集計レポート自動化ツール" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 15px">このツールについて問い合わせる</a></div>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 8px; padding: 20px">
+<p style="margin: 0; font-size: 13px; color: #5A605C; font-weight: 700">出力されるレポートの構成</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 14px">
+<div style="background: #E6F2F0; border-radius: 6px; padding: 10px 12px">概要</div>
+<div style="background: #E6F2F0; border-radius: 6px; padding: 10px 12px">月別＋グラフ</div>
+<div style="background: #E6F2F0; border-radius: 6px; padding: 10px 12px">店舗別＋グラフ</div>
+<div style="background: #E6F2F0; border-radius: 6px; padding: 10px 12px">商品別</div>
+<div style="background: #E6F2F0; border-radius: 6px; padding: 10px 12px">店舗×月</div>
+<div style="background: #FCEBDD; border-radius: 6px; padding: 10px 12px">除外した行</div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; border: 1px solid #DEDED8; border-radius: 12px; padding: 32px; background: #FAFAF8">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 14px; color: #0B6B63; font-weight: 700">C# ／ WPF ／ .NET 10 ／ MVVM</p>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">在庫・備品管理デスクトップアプリ（ピッキング機能つき）</h3>
+<p style="margin: 0; font-size: 15px; color: #3F4441">Excelで管理していた在庫表を置き換えるWindowsアプリです。品目の検索、入庫・出庫・棚卸しの記録、要発注の品目の確認、CSV出力に加えて、注文CSVからのピッキングにも対応しています。</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; color: #3F4441; display: flex; flex-direction: column; gap: 4px">
+<li>在庫数は入庫・出庫・棚卸しでしか変わらず、すべて履歴に残る設計</li>
+<li>在庫を超える出庫を防ぎ、入力中に「操作後の在庫」を表示</li>
+<li>発注点を下回った品目を色分けし、件数をひと目で確認</li>
+<li>注文CSVから、保管場所の順（棚2→棚10）に並べたピッキングリストを作成し、まとめて出庫を確定</li>
+<li>業務ロジックを画面から分離（MVVM）し、xUnitで自動テスト</li>
+</ul>
+<div class="dl" style="display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center"><a href="#order" data-package="InventoryManager" class="lc-btn">ランサーズで依頼する<span class="lc-price" data-price="InventoryManager"></span></a><a href="#" data-download="InventoryManager" class="dl-btn dl-sub">体験版をダウンロード（Windows）</a><a href="#contact" data-tool="在庫・備品管理アプリ（ピッキング機能つき）" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 15px">このツールについて問い合わせる</a></div>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 8px; padding: 20px">
+<p style="margin: 0; font-size: 13px; color: #5A605C; font-weight: 700">プロジェクトの構成</p>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<div style="background: #E6F2F0; border-radius: 6px; padding: 10px 12px">Core：業務ルール・保存処理</div>
+<div style="background: #E6F2F0; border-radius: 6px; padding: 10px 12px">Wpf：画面（MVVM）</div>
+<div style="background: #E6F2F0; border-radius: 6px; padding: 10px 12px">Tests：xUnitによる自動テスト</div>
+<div style="background: #FCEBDD; border-radius: 6px; padding: 10px 12px">自動ビルド・自動テスト</div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; border: 1px solid #DEDED8; border-radius: 12px; padding: 32px; background: #FAFAF8">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 14px; color: #0B6B63; font-weight: 700">Python ／ FastAPI ／ SQLAlchemy ／ JavaScript</p>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">予約受付Webアプリ</h3>
+<p style="margin: 0; font-size: 15px; color: #3F4441">小規模な教室やサロン向けの予約システムです。お客様はメニューと空いている時間を選んで予約でき、店舗側は管理画面で予約の確認やキャンセルができます。</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; color: #3F4441; display: flex; flex-direction: column; gap: 4px">
+<li>営業時間・定休日・既存の予約から、空いている枠だけを自動で表示</li>
+<li>確定直前にも空きを再確認し、二重予約を防止</li>
+<li>予約番号とメールアドレスで、お客様自身が確認・キャンセル</li>
+<li>APIドキュメント自動生成、自動テスト、Dockerで起動可能</li>
+</ul>
+<div class="dl" style="display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center"><a href="#order" data-package="BookingApp" class="lc-btn">ランサーズで依頼する<span class="lc-price" data-price="BookingApp"></span></a><a href="#" data-download="BookingApp" class="dl-btn dl-sub">体験版をダウンロード（Windows）</a><a href="#contact" data-tool="予約受付Webアプリ" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 15px">このツールについて問い合わせる</a></div>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<img src="images/booking_thumb.png" width="860" height="555" loading="lazy" decoding="async" alt="予約画面：メニューを選び、空いている時間を選ぶ画面" style="width: 100%; height: auto; border: 1px solid #DEDED8; border-radius: 8px; display: block">
+<p style="margin: 0; font-size: 13px; color: #5A605C">予約画面（メニューと空き時間を選ぶところ）</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 16px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">物流・出荷向けの制作物</h3>
+<p style="margin: 0; color: #4A504C; font-size: 15px">出荷作業の転記やトラックの荷待ちなど、物流の現場の困りごとを想定して作りました。</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; border: 1px solid #DEDED8; border-radius: 12px; padding: 32px; background: #FAFAF8">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 14px; color: #0B6B63; font-weight: 700">Python ／ 追加ライブラリ不要</p>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">注文CSV→送り状CSV変換ツール</h3>
+<p style="margin: 0; font-size: 15px; color: #3F4441">複数のECモールや取引先から届く、形式がバラバラな注文CSVをまとめて読み込み、送り状発行システムに取り込むCSVとピッキング集計を一度に作ります。</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; color: #3F4441; display: flex; flex-direction: column; gap: 4px">
+<li>列名からモール・取引先の形式を自動で判定（UTF-8／Shift_JIS 対応）</li>
+<li>郵便番号・電話番号の全角や表記ゆれを直し、問題のある注文は送り状を作らずに「要確認」へ</li>
+<li>別のモールで同じお届け先の注文があれば、同梱の候補として表示</li>
+<li>取り込み形式・送り状の列の並びは設定ファイルで変更可能</li>
+</ul>
+<div class="dl" style="display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center"><a href="#order" data-package="ShipConv" class="lc-btn">ランサーズで依頼する<span class="lc-price" data-price="ShipConv"></span></a><a href="#" data-download="ShipConv" class="dl-btn dl-sub">体験版をダウンロード（Windows）</a><a href="#contact" data-tool="注文CSV→送り状CSV変換ツール" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 15px">このツールについて問い合わせる</a></div>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 8px; padding: 20px">
+<p style="margin: 0; font-size: 13px; color: #5A605C; font-weight: 700">1回の実行で作られるファイル</p>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<div style="background: #E6F2F0; border-radius: 6px; padding: 10px 12px">送り状CSV（送り状発行システム用）</div>
+<div style="background: #E6F2F0; border-radius: 6px; padding: 10px 12px">ピッキング集計（商品ごとの合計数）</div>
+<div style="background: #FCEBDD; border-radius: 6px; padding: 10px 12px">要確認一覧（問題のある注文・同梱候補）</div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; border: 1px solid #DEDED8; border-radius: 12px; padding: 32px; background: #FAFAF8">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 14px; color: #0B6B63; font-weight: 700">Python ／ FastAPI ／ SQLAlchemy ／ JavaScript</p>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">バース予約・受付ボード（荷待ち時間の報告機能つき）</h3>
+<p style="margin: 0; font-size: 15px; color: #3F4441">倉庫・物流センター向けの、荷降ろし・積込みの時間を予約するシステムです。運送会社はスマホから到着時刻を予約し、センターは受付ボードで到着・作業開始・完了を記録します。記録から、物流効率化法で求められる荷待ち時間・荷役時間の報告用CSVを出力できます。</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; color: #3F4441; display: flex; flex-direction: column; gap: 4px">
+<li>バースの数だけ同時に予約でき、空いているバースを自動で割り当て</li>
+<li>車格ごとの作業時間（4tは45分 など）で枠を確保</li>
+<li>荷待ち時間を国の考え方に沿って計算（予約時刻より早く着いた分は数えない）</li>
+<li>月別平均・1台ごとの明細・荷主別・運送会社別のCSVを出力。「1時間超え」の台数も集計</li>
+<li>押し忘れの時刻修正と、運送会社側の都合で待った分の除外（理由を記録）</li>
+<li>APIドキュメント自動生成、自動テスト、Dockerで起動可能</li>
+</ul>
+<div class="dl" style="display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center"><a href="#order" data-package="BerthBooking" class="lc-btn">ランサーズで依頼する<span class="lc-price" data-price="BerthBooking"></span></a><a href="#" data-download="BerthBooking" class="dl-btn dl-sub">体験版をダウンロード（Windows）</a><a href="#contact" data-tool="バース予約・受付ボード（荷待ち時間の報告）" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 15px">このツールについて問い合わせる</a></div>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<img src="images/berth_report_thumb.png" width="1280" height="526" loading="lazy" decoding="async" alt="報告画面：期間ごとの平均荷待ち時間・荷役等時間と、報告用CSVのダウンロードボタン" style="width: 100%; height: auto; border: 1px solid #DEDED8; border-radius: 8px; display: block">
+<p style="margin: 0; font-size: 13px; color: #5A605C">荷待ち時間・荷役等時間の報告画面（物流効率化法）</p>
+<img src="images/berth_board_thumb.png" width="1140" height="708" loading="lazy" decoding="async" alt="受付ボード：当日の予約一覧と、荷待ち時間・定時到着率の集計" style="width: 100%; height: auto; border: 1px solid #DEDED8; border-radius: 8px; display: block; margin-top: 8px">
+<p style="margin: 0; font-size: 13px; color: #5A605C">受付ボード（当日の予約と荷待ち時間の集計）</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; border: 1px solid #DEDED8; border-radius: 12px; padding: 32px; background: #FAFAF8">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 14px; color: #0B6B63; font-weight: 700">Python ／ FastAPI ／ SQLAlchemy ／ JavaScript</p>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">バーコード照合検品（入荷・出荷）</h3>
+<p style="margin: 0; font-size: 15px; color: #3F4441">入荷予定や出荷指示の CSV を取り込み、ハンディスキャナやタブレットのブラウザで商品のバーコードを読むと、予定と照らし合わせて「一致・超過・予定外」をその場で知らせます。目視と手書きの数え間違い・入れ間違いを減らすための仕組みです。WMS を入れるほどではない倉庫・小売・EC の出荷場を想定しています。</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; color: #3F4441; display: flex; flex-direction: column; gap: 4px">
+<li>読んだ瞬間に色と音で結果を表示（一致は緑、予定外・未登録は赤とブザー）</li>
+<li>単品の JAN とケースのバーコード（24入りなど）を区別して数える。数量を入れてまとめて読むことも可能</li>
+<li>直前の読み取りの取り消し・数の手修正。だれが・いつ・何を読んだかをすべて記録</li>
+<li>予定と合わないまま完了するときは理由の入力が必須。差異の明細・担当者別の実績を Excel に出力</li>
+<li>キーボード入力型のハンディスキャナにそのまま対応。アプリのインストール不要。exe 化・自動テスト付き</li>
+</ul>
+<div class="dl" style="display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center"><a href="#order" data-package="BarcodeCheck" class="lc-btn">ランサーズで依頼する<span class="lc-price" data-price="BarcodeCheck"></span></a><a href="#" data-download="BarcodeCheck" class="dl-btn dl-sub">体験版をダウンロード（Windows）</a><a href="#contact" data-tool="バーコード照合検品（入荷・出荷）" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 15px">このツールについて問い合わせる</a></div>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<img src="images/barcode_scan_thumb.png" width="400" height="625" loading="lazy" decoding="async" alt="検品の画面：予定にない商品を読んだときの赤い警告と、明細ごとの一致・不足の表示" style="width: 60%; height: auto; border: 1px solid #DEDED8; border-radius: 8px; display: block">
+<p style="margin: 0; font-size: 13px; color: #5A605C">検品の画面（ハンディ端末・タブレットのブラウザ）</p>
+<img src="images/barcode_admin_thumb.png" width="1280" height="524" loading="lazy" decoding="async" alt="事務所の画面：伝票ごとの予定と検品の数、差異、読み取りの記録" style="width: 100%; height: auto; border: 1px solid #DEDED8; border-radius: 8px; display: block; margin-top: 8px">
+<p style="margin: 0; font-size: 13px; color: #5A605C">事務所の画面（伝票ごとの差異と読み取りの記録）</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 16px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">環境対応の制作物</h3>
+<p style="margin: 0; color: #4A504C; font-size: 15px">取引先から求められることが増えた、温室効果ガス排出量の報告を想定して作りました。</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; border: 1px solid #DEDED8; border-radius: 12px; padding: 32px; background: #FAFAF8">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 14px; color: #0B6B63; font-weight: 700">Python ／ pandas ／ openpyxl</p>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">CO2排出量（Scope1・Scope2）計算ツール</h3>
+<p style="margin: 0; font-size: 15px; color: #3F4441">電気・ガス・燃料の毎月の使用量から CO2 排出量を計算し、年度別・拠点別・月別の集計と取引先提出用の表をまとめた Excel レポートを作ります。専任の担当者がいない中小企業・物流会社を想定しています。</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; color: #3F4441; display: flex; flex-direction: column; gap: 4px">
+<li>Scope1（燃料・ガス）と Scope2（電気）に分けて集計</li>
+<li>電気は電力会社・料金メニューごとの係数を使い分け（基礎／調整後を切り替え）</li>
+<li>使った係数と出典を1行ずつ明細に残し、どの数字も検算できる</li>
+<li>知らない燃料や単位の間違いは0として扱わず、理由つきで「確認事項」に一覧</li>
+<li>係数は設定ファイルで管理し、年度ごとの改定にも書き換えだけで対応。自動テスト付き</li>
+</ul>
+<div class="dl" style="display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center"><a href="#order" data-package="CO2Report" class="lc-btn">ランサーズで依頼する<span class="lc-price" data-price="CO2Report"></span></a><a href="#" data-download="CO2Report" class="dl-btn dl-sub">体験版をダウンロード（Windows）</a><a href="#contact" data-tool="CO2排出量（Scope1・Scope2）計算ツール" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 15px">このツールについて問い合わせる</a></div>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<img src="images/co2_report_thumb.png" width="991" height="640" loading="lazy" decoding="async" alt="CO2排出量レポートのサマリー：Scope1・Scope2・合計と、年度別・拠点別の表" style="width: 100%; height: auto; border: 1px solid #DEDED8; border-radius: 8px; display: block">
+<p style="margin: 0; font-size: 13px; color: #5A605C">Excelレポートのサマリー（数値はサンプル）</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 16px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">介護向けの制作物</h3>
+<p style="margin: 0; color: #4A504C; font-size: 15px">見守り機器などを導入した介護施設が、加算に必要なデータをまとめる作業を想定して作りました。</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; border: 1px solid #DEDED8; border-radius: 12px; padding: 32px; background: #FAFAF8">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 14px; color: #0B6B63; font-weight: 700">Python ／ pandas ／ openpyxl</p>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">生産性向上推進体制加算 効果データ集計ツール</h3>
+<p style="margin: 0; font-size: 15px; color: #3F4441">利用者満足度・業務時間・年次有給休暇・心理的負担・タイムスタディの数字を Excel のひな形に入れるだけで、導入前後の比較と加算（Ⅰ）の成果の確認（目安）、委員会で使えるグラフを1つの Excel にまとめます。</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; color: #3F4441; display: flex; flex-direction: column; gap: 4px">
+<li>成果の確認の3項目（満足度・業務時間・年休）を ○／×／データ不足 で表示</li>
+<li>タイムスタディを日中・夜間別、業務の区分別に「1人1日あたりの分数」で比較（夜勤の日付またぎにも対応）</li>
+<li>集計から除外するときは理由が必須。除外した人と理由をレポートに残す</li>
+<li>点数の範囲外・時間の重なり（二重記録）などの入力ミスを行番号つきで一覧</li>
+<li>利用者・職員は ID で扱い、インターネットに接続しない作り。exe 化・自動テスト付き</li>
+</ul>
+<div class="dl" style="display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center"><a href="#order" data-package="CareReport" class="lc-btn">ランサーズで依頼する<span class="lc-price" data-price="CareReport"></span></a><a href="#" data-download="CareReport" class="dl-btn dl-sub">体験版をダウンロード（Windows）</a><a href="#contact" data-tool="生産性向上推進体制加算 効果データ集計ツール" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 15px">このツールについて問い合わせる</a></div>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<img src="images/care_report_thumb.png" width="1003" height="646" loading="lazy" decoding="async" alt="効果データ集計レポートのサマリー：加算（Ⅰ）の成果の確認の判定と、導入前後の指標の比較" style="width: 100%; height: auto; border: 1px solid #DEDED8; border-radius: 8px; display: block">
+<p style="margin: 0; font-size: 13px; color: #5A605C">Excelレポートのサマリー（数値はサンプル）</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 16px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">点検・保守の制作物</h3>
+<p style="margin: 0; color: #4A504C; font-size: 15px">紙の点検表とデジカメで記録し、事務所で Excel に打ち直している設備会社・工場・運送会社の作業を想定して作りました。</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; border: 1px solid #DEDED8; border-radius: 12px; padding: 32px; background: #FAFAF8">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 14px; color: #0B6B63; font-weight: 700">Python ／ FastAPI ／ SQLAlchemy ／ Jinja2</p>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">設備点検台帳（PC管理＋スマホのブラウザ入力）</h3>
+<p style="margin: 0; font-size: 15px; color: #3F4441">現場の点検者は設備に貼った QR コードを読み、スマホのブラウザで良否・数値・写真を入力するだけ。事務所の PC では、点検の期限・不具合の対応・お客様ごとの写真入り報告書（Excel）をまとめて管理します。アプリのインストールは不要です。</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; color: #3F4441; display: flex; flex-direction: column; gap: 4px">
+<li>「前回の点検日＋周期」から次の期限を自動計算し、期限切れ・期限が近い点検を一覧</li>
+<li>「否」や基準外の数値は不具合として自動登録し、未対応→対応中→完了で管理</li>
+<li>写真は向きを直して縮小し、位置情報を消して保存。報告書の Excel に写真を貼り込み</li>
+<li>今の Excel の台帳を CSV で取り込み、QR ラベルを A4 で印刷</li>
+<li>職員ごとのログインと権限（管理者／点検者）。設備版・車両版の両方に使える作り。exe 化・自動テスト付き</li>
+</ul>
+<div class="dl" style="display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center"><a href="#order" data-package="InspectionLedger" class="lc-btn">ランサーズで依頼する<span class="lc-price" data-price="InspectionLedger"></span></a><a href="#" data-download="InspectionLedger" class="dl-btn dl-sub">体験版をダウンロード（Windows）</a><a href="#contact" data-tool="設備点検台帳（設備・車両の点検）" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 15px">このツールについて問い合わせる</a></div>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<img src="images/inspection_dashboard_thumb.png" width="1140" height="718" loading="lazy" decoding="async" alt="事務所の画面：期限切れ・期限が近い点検の一覧と、不具合・最近の点検" style="width: 100%; height: auto; border: 1px solid #DEDED8; border-radius: 8px; display: block">
+<p style="margin: 0; font-size: 13px; color: #5A605C">事務所の画面（PC）</p>
+<img src="images/inspection_mobile_thumb.png" width="390" height="600" loading="lazy" decoding="async" alt="スマホの点検入力画面：良・否・該当なしのボタンと数値の入力欄" style="width: 60%; height: auto; border: 1px solid #DEDED8; border-radius: 8px; display: block; margin-top: 8px">
+<p style="margin: 0; font-size: 13px; color: #5A605C">現場の点検入力（スマホのブラウザ）</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="order" style="background: #F3F1EA; border-bottom: 1px solid #DEDED8">
+<div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">料金・ご依頼（ランサーズ）</h2>
+<p style="margin: 0; color: #3F4441; font-size: 16px">ご依頼・お支払いは、クラウドソーシングの<b>ランサーズ</b>で受け付けています。9つの制作物それぞれに、ベーシック・スタンダード・プレミアムの3つのプランを用意しています。お支払いはランサーズの仮払い（作業の前に代金をランサーズに預け、納品を確認してから支払う仕組み）なので、初めてでも安心してご依頼いただけます。</p>
+<ul class="od-steps">
+<li><b>1</b>下のボタンからランサーズのパッケージのページを開く</li>
+<li><b>2</b>プランを選んで購入、またはページの「相談する」から質問</li>
+<li><b>3</b>ランサーズのメッセージで、資料（ダミーで可）をお送りください</li>
+</ul>
+<p class="dl-note">ランサーズの会員登録（無料）とログインが必要です。プランに合わないご依頼や、まだ内容が決まっていないご相談は、<a href="#contact">お問い合わせフォーム</a>で文面を作り、<a data-lancers href="#">プロフィール</a>の「相談する」からお送りください。</p>
+</div>
+<ul class="od-grid">
+<li class="od-card" data-order="SalesReport">
+<p class="od-tag">業務効率化</p>
+<h3>Excel・CSV集計の自動化</h3>
+<p class="od-desc">バラバラなExcel・CSVを1クリックでグラフ付きレポートに</p>
+<p class="od-price">ベーシック <b data-price="SalesReport">15,000円〜</b><span>納期 7日〜</span></p>
+<a data-package="SalesReport" class="lc-btn" href="#">ランサーズでプランを見る</a>
+</li>
+<li class="od-card" data-order="InventoryManager">
+<p class="od-tag">業務効率化</p>
+<h3>在庫管理＋棚順ピッキング（Windows）</h3>
+<p class="od-desc">入出庫の記録と、棚の順に回れるピッキングリスト</p>
+<p class="od-price">ベーシック <b data-price="InventoryManager">35,000円〜</b><span>納期 10日〜</span></p>
+<a data-package="InventoryManager" class="lc-btn" href="#">ランサーズでプランを見る</a>
+</li>
+<li class="od-card" data-order="BookingApp">
+<p class="od-tag">Web</p>
+<h3>教室・サロンのWeb予約</h3>
+<p class="od-desc">空き時間から選べる予約画面と管理画面（月額なし）</p>
+<p class="od-price">ベーシック <b data-price="BookingApp">50,000円〜</b><span>納期 10日〜</span></p>
+<a data-package="BookingApp" class="lc-btn" href="#">ランサーズでプランを見る</a>
+</li>
+<li class="od-card" data-order="ShipConv">
+<p class="od-tag">物流・出荷</p>
+<h3>注文CSV→送り状CSV変換</h3>
+<p class="od-desc">複数モールの注文から送り状CSVとピッキング集計を作成</p>
+<p class="od-price">ベーシック <b data-price="ShipConv">20,000円〜</b><span>納期 7日〜</span></p>
+<a data-package="ShipConv" class="lc-btn" href="#">ランサーズでプランを見る</a>
+</li>
+<li class="od-card" data-order="BerthBooking">
+<p class="od-tag">物流・出荷</p>
+<h3>バース予約＋荷待ち時間の記録・報告</h3>
+<p class="od-desc">トラックの予約受付と、物流効率化法向けの報告用CSV</p>
+<p class="od-price">ベーシック <b data-price="BerthBooking">80,000円〜</b><span>納期 14日〜</span></p>
+<a data-package="BerthBooking" class="lc-btn" href="#">ランサーズでプランを見る</a>
+</li>
+<li class="od-card" data-order="BarcodeCheck">
+<p class="od-tag">物流・出荷</p>
+<h3>バーコード検品（入荷・出荷）</h3>
+<p class="od-desc">ハンディスキャナで読むだけで、数え間違いと誤出荷を防ぐ</p>
+<p class="od-price">ベーシック <b data-price="BarcodeCheck">45,000円〜</b><span>納期 10日〜</span></p>
+<a data-package="BarcodeCheck" class="lc-btn" href="#">ランサーズでプランを見る</a>
+</li>
+<li class="od-card" data-order="CO2Report">
+<p class="od-tag">法対応・環境</p>
+<h3>CO2排出量（Scope1・2）計算</h3>
+<p class="od-desc">電気・ガス・燃料の使用量から排出量をExcelで計算</p>
+<p class="od-price">ベーシック <b data-price="CO2Report">20,000円〜</b><span>納期 5日〜</span></p>
+<a data-package="CO2Report" class="lc-btn" href="#">ランサーズでプランを見る</a>
+</li>
+<li class="od-card" data-order="CareReport">
+<p class="od-tag">介護</p>
+<h3>生産性向上推進体制加算 効果データ集計</h3>
+<p class="od-desc">タイムスタディなど加算の効果データをExcelで集計</p>
+<p class="od-price">ベーシック <b data-price="CareReport">30,000円〜</b><span>納期 7日〜</span></p>
+<a data-package="CareReport" class="lc-btn" href="#">ランサーズでプランを見る</a>
+</li>
+<li class="od-card" data-order="InspectionLedger">
+<p class="od-tag">現場の記録</p>
+<h3>設備・車両の点検台帳（スマホ入力）</h3>
+<p class="od-desc">スマホで点検を記録し、期限と写真入り報告書をPCで管理</p>
+<p class="od-price">ベーシック <b data-price="InspectionLedger">50,000円〜</b><span>納期 14日〜</span></p>
+<a data-package="InspectionLedger" class="lc-btn" href="#">ランサーズでプランを見る</a>
+</li>
+</ul>
+</div>
+</section>
+
+<section id="skills">
+<div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">スキル</h2>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #5A605C">主に使う言語</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px">
+<span style="background: #0B6B63; color: #FFFFFF; border-radius: 999px; padding: 4px 14px">Python</span>
+<span style="background: #0B6B63; color: #FFFFFF; border-radius: 999px; padding: 4px 14px">C#</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #5A605C">経験のある言語</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px">
+<span style="background: #FFFFFF; border: 1px solid #C9C9C2; border-radius: 999px; padding: 4px 14px">C</span>
+<span style="background: #FFFFFF; border: 1px solid #C9C9C2; border-radius: 999px; padding: 4px 14px">C++</span>
+<span style="background: #FFFFFF; border: 1px solid #C9C9C2; border-radius: 999px; padding: 4px 14px">Java</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #5A605C">得意な領域</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px">
+<span style="background: #FFFFFF; border: 1px solid #C9C9C2; border-radius: 999px; padding: 4px 14px">業務アプリ</span>
+<span style="background: #FFFFFF; border: 1px solid #C9C9C2; border-radius: 999px; padding: 4px 14px">サーバー開発</span>
+<span style="background: #FFFFFF; border: 1px solid #C9C9C2; border-radius: 999px; padding: 4px 14px">データ処理・自動化</span>
+<span style="background: #FFFFFF; border: 1px solid #C9C9C2; border-radius: 999px; padding: 4px 14px">スマートフォンアプリ</span>
+<span style="background: #FFFFFF; border: 1px solid #C9C9C2; border-radius: 999px; padding: 4px 14px">テスト自動化</span>
+<span style="background: #FFFFFF; border: 1px solid #C9C9C2; border-radius: 999px; padding: 4px 14px">物流・出荷業務</span>
+</div>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">経歴</h2>
+<p style="margin: 0; font-size: 15px; color: #3F4441">ソフトウェア開発に携わって20年。組込み機器からスマートフォン、サーバーまで、幅広い分野の開発を経験してきました。</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; color: #3F4441; display: flex; flex-direction: column; gap: 6px">
+<li>POSシステムの開発</li>
+<li>カーナビゲーションシステムの開発</li>
+<li>カメラ関連機器のソフトウェア開発</li>
+<li>電子書籍アプリ・スマートフォンアプリの開発</li>
+<li>サーバーアプリケーションの開発</li>
+</ul>
+<p style="margin: 0; font-size: 14px; color: #5A605C">ハードウェアに近い層から利用者が触る画面まで、仕組みを理解したうえで「止まらない・迷わない」ソフトを作るのが強みです。</p>
+</div>
+</div>
+</section>
+
+<section id="flow" style="background: #FFFFFF; border-top: 1px solid #DEDED8; border-bottom: 1px solid #DEDED8">
+<div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">ご依頼の流れ</h2>
+<p style="margin: 0; color: #4A504C; font-size: 16px">平日夜・土日を中心に、週10時間ほど稼働しています。ご連絡は通常24時間以内にお返しします。</p>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<li style="border: 1px solid #DEDED8; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px; background: #FAFAF8">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #0B6B63">1</p>
+<h3 style="margin: 0; font-size: 17px; font-weight: 700">ご相談</h3>
+<p style="margin: 0; font-size: 14px; color: #3F4441">今の作業の流れや困っていることを伺います。仕様が固まっていなくても大丈夫です。</p>
+</li>
+<li style="border: 1px solid #DEDED8; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px; background: #FAFAF8">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #0B6B63">2</p>
+<h3 style="margin: 0; font-size: 17px; font-weight: 700">ご提案・お見積り</h3>
+<p style="margin: 0; font-size: 14px; color: #3F4441">作るものの範囲、納期、費用をまとめてご提示します。</p>
+</li>
+<li style="border: 1px solid #DEDED8; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px; background: #FAFAF8">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #0B6B63">3</p>
+<h3 style="margin: 0; font-size: 17px; font-weight: 700">開発・途中確認</h3>
+<p style="margin: 0; font-size: 14px; color: #3F4441">動くものを早めにお見せし、使い勝手を確認しながら仕上げます。</p>
+</li>
+<li style="border: 1px solid #DEDED8; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px; background: #FAFAF8">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #0B6B63">4</p>
+<h3 style="margin: 0; font-size: 17px; font-weight: 700">納品・サポート</h3>
+<p style="margin: 0; font-size: 14px; color: #3F4441">すぐに使える形のアプリと使い方の説明書をお渡しします。納品後の不具合にも対応します。</p>
+</li>
+</ol>
+</div>
+</section>
+
+<section id="faq">
+<div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px 40px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">よくあるご質問</h2>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<details style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 10px; padding: 16px 20px">
+<summary style="cursor: pointer; font-weight: 700; font-size: 16px">小さな作業の自動化でも相談できますか？</summary>
+<p style="margin: 10px 0 0; font-size: 15px; color: #3F4441">はい。「毎月30分かかっている集計を短くしたい」といった小さなご依頼も歓迎です。今の作業の流れを伺ったうえで、自動化できる範囲をご提案します。</p>
+</details>
+<details style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 10px; padding: 16px 20px">
+<summary style="cursor: pointer; font-weight: 700; font-size: 16px">仕様が決まっていなくても大丈夫ですか？</summary>
+<p style="margin: 10px 0 0; font-size: 15px; color: #3F4441">大丈夫です。困っていることや、今使っているExcelファイルの例を見せていただければ、作るものの範囲を一緒に整理します。</p>
+</details>
+<details style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 10px; padding: 16px 20px">
+<summary style="cursor: pointer; font-weight: 700; font-size: 16px">納品物には何が含まれますか？</summary>
+<p style="margin: 10px 0 0; font-size: 15px; color: #3F4441">すぐに使える形のアプリケーション（Windows用の実行ファイルや、設置済みのWebアプリ）と、使い方の説明書をお渡しします。ソースコードの納品は、ご希望に応じてご相談ください。納品後に見つかった不具合にも対応します。</p>
+</details>
+<details style="background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 10px; padding: 16px 20px">
+<summary style="cursor: pointer; font-weight: 700; font-size: 16px">どんな環境で動くものを作れますか？</summary>
+<p style="margin: 10px 0 0; font-size: 15px; color: #3F4441">Windowsのデスクトップアプリ（C#・WPF）、Pythonのツール、ブラウザで使うWebアプリに対応しています。お使いの環境に合わせてご提案します。</p>
+</details>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px 96px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 30px; font-weight: 700">お問い合わせ</h2>
+<p style="margin: 0; font-size: 16px; color: #3F4441; max-width: 760px">ご相談・お見積りは無料です。お取引はすべて<b>ランサーズ</b>を通して行います（お支払いはランサーズが一時お預かりするので、納品前にお金だけ払ってしまう心配がありません）。下のフォームでご相談の文面を作ってから、ランサーズの「相談する」に貼り付けて送ってください。</p>
+<form id="contact-form" class="cform" novalidate>
+  <ol class="cf-steps">
+    <li><b>1</b>ご相談の内容を入力</li>
+    <li><b>2</b>「文面を作ってランサーズを開く」を押す（文面は自動でコピーされます）</li>
+    <li><b>3</b>ランサーズで「相談する」を押し、文面を貼り付けて送信</li>
+  </ol>
+  <div class="cf-row">
+    <div class="cf-field">
+      <label for="cf-tool">どのツールについてのご相談ですか<span class="req">必須</span></label>
+      <select id="cf-tool" name="tool" required>
+        <option value="">選んでください</option>
+        <option value="売上ファイル集計レポート自動化ツール" data-pkg="SalesReport">売上ファイル集計レポート自動化ツール</option>
+        <option value="在庫・備品管理アプリ（ピッキング機能つき）" data-pkg="InventoryManager">在庫・備品管理アプリ（ピッキング機能つき）</option>
+        <option value="予約受付Webアプリ" data-pkg="BookingApp">予約受付Webアプリ</option>
+        <option value="注文CSV→送り状CSV変換ツール" data-pkg="ShipConv">注文CSV→送り状CSV変換ツール</option>
+        <option value="バース予約・受付ボード（荷待ち時間の報告）" data-pkg="BerthBooking">バース予約・受付ボード（荷待ち時間の報告）</option>
+        <option value="CO2排出量（Scope1・Scope2）計算ツール" data-pkg="CO2Report">CO2排出量（Scope1・Scope2）計算ツール</option>
+        <option value="生産性向上推進体制加算 効果データ集計ツール" data-pkg="CareReport">生産性向上推進体制加算 効果データ集計ツール</option>
+        <option value="バーコード照合検品（入荷・出荷）" data-pkg="BarcodeCheck">バーコード照合検品（入荷・出荷）</option>
+        <option value="設備点検台帳（設備・車両の点検）" data-pkg="InspectionLedger">設備点検台帳（設備・車両の点検）</option>
+        <option value="新しいツールの開発・その他のご相談" data-pkg="">新しいツールの開発・その他のご相談</option>
+      </select>
     </div>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="wrap">
-        <p class="hero-eyebrow">Python・C#で業務効率化</p>
-        <h1>毎日の手作業を、<br class="sp-only">使いやすい道具に。</h1>
-        <p class="hero-lead">
-          Excelの集計、出荷の準備、紙の点検表、報告のための記録。
-          手間のかかる作業を、すぐに使えるWindowsのアプリやWebの仕組みに置き換えます。
-          制作物はどれも、体験版をダウンロードしてその場で試せます。
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#works">体験版を見る</a>
-          <a class="btn btn-ghost" href="#contact">相談する（無料）</a>
-        </div>
-        <ul class="hero-facts">
-          <li><strong>20年</strong><span>ソフトウェア開発の経験</span></li>
-          <li><strong>9作品</strong><span>体験版を無料で配布</span></li>
-          <li><strong>週10時間</strong><span>平日夜・土日に対応</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="works" class="section">
-      <div class="wrap">
-        <h2 class="section-title">制作物と体験版</h2>
-        <p class="section-lead">
-          すべてWindows 10／11で動く体験版です。zipを展開すると、アプリ（exe）と説明書（README のMarkdown版・PDF版）が入っています。架空のサンプルデータ入りなので、すぐに画面を確かめられます。
-        </p>
-        <div class="filters" role="group" aria-label="分野で絞り込む" id="filters"></div>
-        <div class="cards" id="cards"></div>
-        <p class="note-small" id="releases-note"></p>
-      </div>
-    </section>
-
-    <section id="services" class="section section-alt">
-      <div class="wrap">
-        <h2 class="section-title">対応できること</h2>
-        <div class="services">
-          <article class="service">
-            <h3>業務の自動化・データ集計</h3>
-            <p>複数のExcel・CSVのとりまとめ、帳票・レポートの自動作成、定期的なデータ処理。</p>
-            <p class="service-tech">Python</p>
-          </article>
-          <article class="service">
-            <h3>Windows業務アプリ</h3>
-            <p>WPF・WinFormsでのツールの新規開発や、既存アプリの改修・機能追加。</p>
-            <p class="service-tech">C#</p>
-          </article>
-          <article class="service">
-            <h3>Webアプリ・API</h3>
-            <p>社内向けのWebアプリ、予約システム、API。スマホのブラウザで使える画面も作ります。</p>
-            <p class="service-tech">FastAPI／Django／ASP.NET Core</p>
-          </article>
-          <article class="service">
-            <h3>物流・出荷業務</h3>
-            <p>注文データからの送り状CSV・ピッキングリスト作成、トラックの到着予約と荷待ち時間の記録。</p>
-            <p class="service-tech">Python／C#</p>
-          </article>
-          <article class="service">
-            <h3>現場の記録のデジタル化</h3>
-            <p>紙の点検表を、スマホのブラウザで入力して事務所のPCで管理する仕組みに。写真・期限管理・報告書つき。</p>
-            <p class="service-tech">Python</p>
-          </article>
-          <article class="service">
-            <h3>報告のための記録・計算</h3>
-            <p>荷待ち時間・荷役時間の記録、CO2排出量（Scope1・2）の計算、介護の効果データの集計。計算の根拠を1件ずつ残します。</p>
-            <p class="service-tech">Python</p>
-          </article>
-        </div>
-        <p class="note-small">
-          ※報告書の作成・提出の代行や、法令・加算の対象になるかどうかの判断は行っていません（記録・計算の仕組みづくりを担当します）。
-        </p>
-      </div>
-    </section>
-
-    <section id="flow" class="section">
-      <div class="wrap">
-        <h2 class="section-title">進め方</h2>
-        <ol class="flow">
-          <li>
-            <span class="flow-num">1</span>
-            <h3>ご相談</h3>
-            <p>今の作業の流れと、使っているファイルを教えてください。仕様が決まっていなくても大丈夫です。</p>
-          </li>
-          <li>
-            <span class="flow-num">2</span>
-            <h3>ご提案・お見積り</h3>
-            <p>作るもの・範囲・納期・金額をまとめてお送りします。範囲を小さく始めることもできます。</p>
-          </li>
-          <li>
-            <span class="flow-num">3</span>
-            <h3>開発</h3>
-            <p>動くものを早めにお見せし、実際のデータ（ダミーで可）で確かめながら仕上げます。</p>
-          </li>
-          <li>
-            <span class="flow-num">4</span>
-            <h3>納品・サポート</h3>
-            <p>すぐ使える形のアプリと使い方の説明書をお渡しします。納品後、決めた期間内に仕様どおりに動かない点が見つかった場合は、無償で修正します。</p>
-          </li>
-        </ol>
-        <p class="note-small">ご依頼・お支払いは、すべてランサーズを通して承ります。無償で修正する期間・範囲などの条件は、お見積り・ご契約の際にお知らせします。お客様のパソコン環境や他のソフトの変更、仕様にない使い方によるものは対象外です。</p>
-      </div>
-    </section>
-
-    <section id="trial" class="section section-alt">
-      <div class="wrap narrow">
-        <h2 class="section-title">体験版について</h2>
-        <ul class="check-list">
-          <li>体験版は<strong>無料・無保証</strong>です。動作や画面を確かめるためにお使いください。</li>
-          <li>架空のサンプルデータが入っています。業務で使う場合は、ランサーズでの製品のご購入、またはご依頼をお願いします。</li>
-          <li>ソースコードは公開していません（プレミアムプランでお渡しします）。</li>
-          <li>使用期限のある体験版があります（作成日から60日。毎月作り直しているので、ダウンロードした時点で30日以上残っています）。残りの日数は起動時に表示され、作ったファイルには「体験版」の表示が入ります。</li>
-        </ul>
-
-        <details class="faq">
-          <summary>「WindowsによってPCが保護されました」と表示されたら</summary>
-          <div class="faq-body">
-            <p>個人で配布しているアプリのため、初めて起動するときにこの画面が出ることがあります。</p>
-            <ol>
-              <li>画面の「<strong>詳細情報</strong>」を押します。</li>
-              <li>アプリ名が表示されたら「<strong>実行</strong>」を押します。</li>
-            </ol>
-            <p>心配な場合は、ダウンロードしたファイルをお使いのウイルス対策ソフトで確認してから起動してください。</p>
-          </div>
-        </details>
-        <details class="faq">
-          <summary>ダウンロードしたファイルが見つからない</summary>
-          <div class="faq-body">
-            <p>多くの場合、パソコンの「ダウンロード」フォルダに保存されています。ブラウザのダウンロード一覧（Ctrl + J）からも開けます。</p>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <section id="contact" class="section">
-      <div class="wrap narrow">
-        <h2 class="section-title">ご相談・お見積り（無料）</h2>
-        <p class="section-lead">
-          ご連絡はランサーズのメッセージでお願いしています。下の欄に入力すると、ランサーズに貼り付けて送るための文面ができあがります。
-          <strong>このページから送信されることはありません。</strong>
-        </p>
-
-        <form class="contact-form" id="contact-form" autocomplete="off">
-          <label>
-            <span>ご相談の内容</span>
-            <select name="topic" id="topic"></select>
-          </label>
-          <label>
-            <span>今の作業の流れ（だれが、どのくらいの頻度で、何に時間がかかっているか）</span>
-            <textarea name="current" rows="4" placeholder="例：毎月、5店舗から届くExcelを手作業で1つの集計表にまとめていて、2日かかっている"></textarea>
-          </label>
-          <label>
-            <span>使っているファイルやシステム</span>
-            <input type="text" name="files" placeholder="例：Excel（店舗ごとに形式が違う）、会計ソフトのCSV">
-          </label>
-          <div class="form-row">
-            <label>
-              <span>ご希望の納期</span>
-              <input type="text" name="deadline" placeholder="例：来月末まで">
-            </label>
-            <label>
-              <span>ご予算の目安</span>
-              <input type="text" name="budget" placeholder="例：5万円前後">
-            </label>
-          </div>
-          <p class="note-small">※お客様名・個人情報・実際のデータは書かないでください。</p>
-          <button type="submit" class="btn btn-primary">文面を作る</button>
-        </form>
-
-        <div class="message-box" id="message-box" hidden>
-          <label for="message-text"><span>ランサーズに貼り付ける文面</span></label>
-          <textarea id="message-text" rows="10" readonly></textarea>
-          <div class="message-actions">
-            <button type="button" class="btn btn-primary" id="copy-btn">文面をコピー</button>
-            <a class="btn btn-ghost" id="lancers-link" target="_blank" rel="noopener">ランサーズを開く</a>
-          </div>
-          <p class="note-small" id="lancers-hint"></p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <dialog class="lead-dialog" id="lead-dialog" aria-labelledby="lead-title">
-    <form class="lead-form" id="lead-form" novalidate>
-      <button type="button" class="lead-close" id="lead-close" aria-label="閉じる">×</button>
-      <h2 id="lead-title">ダウンロードの前に（任意）</h2>
-      <p class="lead-product">「<span id="lead-product"></span>」の体験版</p>
-      <p class="lead-lead">今後の改善の参考にさせてください。<strong>どちらも任意</strong>で、入力しなくてもダウンロードできます。お名前や連絡先はうかがいません。</p>
-
-      <div class="form-row">
-        <label><span>業種</span><select name="industry"></select></label>
-        <label><span>目的</span><select name="purpose"></select></label>
-      </div>
-      <p class="note-small lead-privacy">回答はダウンロードした製品名とともに集計し、製品の改善だけに使います（<a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>）。</p>
-
-      <div class="lead-actions">
-        <button type="submit" class="btn btn-primary" id="lead-submit">送信してダウンロード</button>
-        <button type="button" class="btn btn-ghost" id="lead-skip">入力せずにダウンロード</button>
-      </div>
-      <p class="note-small">ご依頼・ご相談は、ランサーズのメッセージで承ります。</p>
-    </form>
-  </dialog>
-
-  <dialog class="lead-dialog" id="req-dialog" aria-labelledby="req-title">
-    <form class="lead-form" id="req-form" novalidate>
-      <button type="button" class="lead-close" id="req-close" aria-label="閉じる">×</button>
-      <div id="req-input">
-        <h2 id="req-title">体験版をリクエスト</h2>
-        <p class="lead-product">「<span id="req-product"></span>」</p>
-        <p class="lead-lead">この製品の体験版は準備中です。リクエストの多い製品から順に公開します。<strong>入力はすべて任意</strong>で、空のまま送ってもリクエストとして数えます。お名前や連絡先はうかがいません。</p>
-
-        <div class="form-row">
-          <label><span>業種</span><select name="industry"></select></label>
-          <label><span>目的</span><select name="purpose"></select></label>
-        </div>
-        <label id="req-wish-row"><span>試したい業務・ほしい機能（任意）</span>
-          <textarea name="wish" rows="3" maxlength="300" placeholder="例：楽天とAmazonの注文をまとめて、ヤマトの送り状を作りたい"></textarea>
-          <small class="note-small">お名前・会社名・連絡先は書かないでください。</small>
-        </label>
-        <p class="note-small lead-privacy">回答はリクエストした製品名とともに集計し、公開する順番を決めるためと製品の改善だけに使います（<a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>）。</p>
-
-        <div class="lead-actions">
-          <button type="submit" class="btn btn-primary" id="req-submit">リクエストを送る</button>
-          <button type="button" class="btn btn-ghost" id="req-cancel">やめる</button>
-        </div>
-      </div>
-      <div id="req-done" hidden>
-        <h2>リクエストを受け付けました</h2>
-        <p class="lead-lead">ありがとうございます。公開したら、このページのボタンが「体験版をダウンロード」に変わります。</p>
-        <p class="lead-lead">急ぎで試したい・業務で使いたい場合は、ランサーズの <a id="req-lancers" target="_blank" rel="noopener">RyuKuruWorks</a> にメッセージでご相談ください。</p>
-        <div class="lead-actions">
-          <button type="button" class="btn btn-primary" id="req-ok">閉じる</button>
-        </div>
-      </div>
-    </form>
-  </dialog>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p class="footer-name">RyuKuruWorks</p>
-      <p class="footer-sub">Python・C#で業務効率化｜対応：<span id="hours"></span>｜<a href="privacy.html">プライバシーポリシー</a></p>
-      <p class="footer-copy">© 2026 RyuKuruWorks</p>
+    <div class="cf-field">
+      <label for="cf-kind">ご用件<span class="req">必須</span></label>
+      <select id="cf-kind" name="kind" required>
+        <option value="">選んでください</option>
+        <option>お見積り・ご購入のご相談</option>
+        <option>機能・使い方のご質問</option>
+        <option>体験版について</option>
+        <option>その他</option>
+      </select>
     </div>
-  </footer>
+  </div>
+  <div class="cf-row">
+    <div class="cf-field"><label for="cf-when">ご希望の時期</label>
+      <select id="cf-when" name="when"><option value="">未定・相談したい</option><option>1か月以内</option><option>2〜3か月以内</option><option>半年以内</option></select></div>
+    <div class="cf-field"><label for="cf-budget">ご予算の目安</label>
+      <select id="cf-budget" name="budget"><option value="">未定・相談したい</option><option>5万円未満</option><option>5〜10万円</option><option>10〜30万円</option><option>30万円以上</option></select></div>
+  </div>
+  <div class="cf-field">
+    <label for="cf-message">ご相談の内容<span class="req">必須</span></label>
+    <textarea id="cf-message" name="message" rows="7" maxlength="3000" required placeholder="例：今は○○を Excel で管理していて、毎月○時間かかっています。○○ができるようにしたいです。"></textarea>
+    <p class="cf-hint">今のやり方・困っていること・使っているファイルやシステムなどを、わかる範囲でお書きください。お名前やメールアドレスは不要です（ランサーズのアカウントでやり取りします）。</p>
+  </div>
+  <div id="cf-status" class="cf-status" role="status" aria-live="polite"></div>
+  <div id="cf-result" class="cf-result" hidden>
+    <label for="cf-draft">ランサーズに貼り付ける文面（コピー済み）</label>
+    <textarea id="cf-draft" rows="9" readonly></textarea>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+      <button type="button" id="cf-copy" class="cf-sub">もう一度コピーする</button>
+      <a id="cf-open" class="cf-submit" target="_blank" rel="noopener" href="#">ランサーズを開く</a>
+    </div>
+    <p class="cf-hint">ランサーズでは<b id="cf-where">プロフィールページ</b>の「相談する」を押し、メッセージ欄に貼り付けて送信してください。ランサーズの会員登録（無料）とログインが必要です。</p>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+    <button type="submit" id="cf-submit" class="cf-submit">文面を作ってランサーズを開く</button>
+  </div>
+</form>
+<details id="privacy" style="max-width: 760px; background: #FFFFFF; border: 1px solid #DEDED8; border-radius: 10px; padding: 16px 20px">
+<summary style="cursor: pointer; font-weight: 700">入力した内容の扱い</summary>
+<div style="font-size: 14px; color: #3F4441; margin-top: 10px">
+<p style="margin: 0 0 8px">このフォームに入力した内容は、お使いのブラウザの中で文面にするだけで、このサイトのサーバーなどには送信・保存しません。ランサーズに貼り付けて送信した内容は、ランサーズの利用規約・プライバシーポリシーにもとづいて扱われます。</p>
+<p style="margin: 0">このサイトの訪問回数のカウンタは、ブラウザに「今日はもう数えた」という目印を保存するだけで、IPアドレスなど個人を特定できる情報は集めていません。</p>
+</div>
+</details>
+</div>
+</section>
 
-  <script src="index.js?v=12"></script>
+</main>
+
+<footer style="border-top: 1px solid #DEDED8; background: #FFFFFF">
+<div style="max-width: 1120px; margin: 0 auto; padding: 24px; font-size: 13px; color: #5A605C; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px"><span>© 2026 RyuKuruWorks</span><span id="visit-counter" class="counter" hidden>このページは <b id="visit-count">-</b> 回ひらかれました</span></div>
+</footer>
+
+</div>
+<script src="site-config.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
